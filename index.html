@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultimate Innotech Call Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#047857; --g2:#10B981; --g3:#34D399; --mint:#ECFDF5; --line:#D1E7DD;
+  --coral:#E11D48; --amber:#D97706; --sky:#0284C7; --violet:#7C3AED;
+  --ink:#0F172A; --body:#334155; --muted:#64748B; --bg:#F7FBF9;
+  --th:'Prompt',system-ui,-apple-system,sans-serif;
+  --num:'Space Grotesk','Prompt',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#04110C;font-family:var(--th);-webkit-font-smoothing:antialiased}
+body{user-select:none}
+svg{display:block}
+.deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%);box-shadow:0 40px 120px rgba(0,0,0,.5)}
+.slide{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .5s ease}
+.slide.light{background:
+  radial-gradient(640px 400px at 92% 8%,rgba(16,185,129,.10),transparent 70%),
+  radial-gradient(500px 360px at 0% 100%,rgba(2,132,199,.06),transparent 70%),
+  linear-gradient(rgba(4,120,87,.04) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,rgba(4,120,87,.04) 1px,transparent 1px) 0 0/40px 40px,
+  var(--bg);color:var(--body)}
+.slide.dark{background:
+  radial-gradient(700px 520px at 80% 40%,rgba(16,185,129,.20),transparent 62%),
+  radial-gradient(640px 480px at 4% 110%,rgba(2,132,199,.18),transparent 60%),
+  linear-gradient(155deg,#04140E 0%,#0B1F1A 100%);color:#CBD5E1}
+.pad{position:absolute;inset:38px 60px 58px;display:flex;flex-direction:column}
+.eyebrow{font-family:var(--num);font-size:14px;font-weight:600;letter-spacing:.16em;color:var(--g);text-transform:uppercase;display:flex;gap:12px;align-items:center}
+.eyebrow .kick{font-family:var(--th);letter-spacing:0;text-transform:none;font-weight:500;font-size:15px;color:var(--muted);padding-left:12px;border-left:1px solid #CBD5E1}
+.slide.dark .eyebrow{color:#6EE7B7}
+.title{font-size:36px;font-weight:700;line-height:1.3;color:var(--ink);margin-top:6px;text-wrap:balance}
+.title em{font-style:normal;color:var(--g)}
+.slide.dark .title{color:#F8FAFC}
+.slide.dark .title em{background:linear-gradient(92deg,#6EE7B7,#5EEAD4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:18px;line-height:1.5;color:var(--body);margin-top:6px}
+.body{flex:1;min-height:0;margin-top:18px;display:flex;flex-direction:column;justify-content:center}
+.foot{position:absolute;left:60px;right:60px;bottom:18px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#94A3B8}
+.foot b{font-family:var(--num);font-weight:600;color:#475569;letter-spacing:.02em}
+.slide.dark .foot b{color:#E2E8F0}
+.foot .src{flex:1;text-align:center;padding:0 20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nw{white-space:nowrap}
+
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(140deg,#047857,#10B981);box-shadow:0 8px 18px -8px rgba(4,120,87,.7)}
+.ico svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.1}
+.ico.c{background:linear-gradient(140deg,#E11D48,#FB7185);box-shadow:0 8px 18px -8px rgba(225,29,72,.6)}
+.ico.s{background:linear-gradient(140deg,#0284C7,#38BDF8)}
+.ico.a{background:linear-gradient(140deg,#B45309,#F59E0B)}
+.ico.v{background:linear-gradient(140deg,#6D28D9,#A78BFA)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 30px -22px rgba(15,23,42,.35)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap}
+.tag.g{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.tag.c{background:#FFF1F2;color:#BE123C;border:1px solid #FECDD3}
+.tag.s{background:#F0F9FF;color:#0369A1;border:1px solid #BAE6FD}
+.tag.a{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}
+.tag.v{background:#F5F3FF;color:#6D28D9;border:1px solid #DDD6FE}
+.tag.m{background:#F1F5F9;color:#475569;border:1px solid #E2E8F0}
+
+/* animations: CSS only (works in LINE in-app browser) */
+.a{opacity:0}
+.slide.active .a{animation:rise .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 100ms + 100ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+@keyframes dash{to{background-position:24px 0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(0);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ---------- jars (drawn, not product photos) ---------- */
+.jar{position:relative;width:74px;height:92px;flex:none}
+.jar .cap{position:absolute;left:10px;right:10px;top:0;height:20px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#F8FAFC,#CBD5E1);border:1px solid #CBD5E1}
+.jar .bt{position:absolute;left:4px;right:4px;top:17px;bottom:0;border-radius:10px 10px 14px 14px;background:linear-gradient(90deg,#fff,#F1F5F9 70%,#E2E8F0);border:1px solid #E2E8F0;overflow:hidden}
+.jar .lb{position:absolute;left:0;right:0;top:20px;height:38px;display:grid;place-items:center;font-family:var(--num);font-weight:700;font-size:20px;color:#fff}
+.jar.mp .lb{background:linear-gradient(120deg,#B8860B,#E5C07B);}
+.jar.p5 .lb{background:linear-gradient(120deg,#16A34A,#84CC16)}
+.box{position:relative;width:84px;height:92px;flex:none;border-radius:8px;background:linear-gradient(140deg,#14532D,#16A34A 55%,#CA8A04);box-shadow:inset -10px 0 0 rgba(0,0,0,.12);display:grid;place-items:center;color:#fff;font-family:var(--num);font-weight:700;font-size:17px;line-height:1.1;text-align:center}
+.box small{display:block;font-size:10px;font-weight:500;opacity:.85;margin-top:3px;font-family:var(--th)}
+
+/* ---------- S1 cover ---------- */
+.s1 .wrap{position:absolute;inset:50px 64px 70px;display:grid;grid-template-columns:58fr 42fr;gap:30px;align-items:center}
+.s1 h1{font-size:50px;line-height:1.22;font-weight:700;color:#F8FAFC;margin-top:16px}
+.s1 h1 em{font-style:normal;background:linear-gradient(92deg,#6EE7B7,#5EEAD4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s1 .lead{font-size:20px;line-height:1.6;color:#CBD5E1;margin-top:18px;max-width:640px}
+.s1 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.s1 .pill{padding:8px 16px;border-radius:999px;border:1px solid rgba(110,231,183,.35);background:rgba(255,255,255,.06);color:#E2E8F0;font-size:16px}
+.s1 .for{font-family:var(--num);letter-spacing:.18em;font-size:14px;color:#6EE7B7;font-weight:600}
+.trio{position:relative;height:440px}
+.trio .ring{position:absolute;left:50%;top:50%;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%;border:1.5px dashed rgba(110,231,183,.35);animation:spin 40s linear infinite}
+.trio .ring::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#34D399;box-shadow:0 0 14px #34D399}
+.trio .hub{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#10B981,#065F46);display:grid;place-items:center;text-align:center;color:#fff;box-shadow:0 0 0 12px rgba(16,185,129,.12),0 0 60px rgba(16,185,129,.45);animation:ping 2.4s infinite}
+.trio .hub b{display:block;font-family:var(--num);font-size:24px}
+.trio .hub span{font-size:13px;opacity:.85}
+.trio .p{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;animation:float 5s ease-in-out infinite}
+.trio .p span{font-size:14px;color:#E2E8F0;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.trio .p1{left:50%;top:-4px;transform:translateX(-50%)}
+.trio .p2{left:6px;bottom:18px;animation-delay:-1.6s}
+.trio .p3{right:6px;bottom:18px;animation-delay:-3.2s}
+.trio .p1{margin-left:-48px}
+
+/* ---------- S2 products ---------- */
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prod{padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.prod .hd{display:flex;gap:16px;align-items:center}
+.prod h3{font-size:20px;font-weight:600;color:var(--ink);line-height:1.3}
+.prod .price{display:flex;align-items:baseline;gap:10px;margin-top:4px}
+.prod .price b{font-family:var(--num);font-size:30px;color:var(--coral)}
+.prod .price s{font-family:var(--num);font-size:15px;color:#94A3B8}
+.prod .rows{display:flex;flex-direction:column;gap:8px;font-size:15.5px;line-height:1.45}
+.prod .rows div{display:grid;grid-template-columns:96px 1fr;gap:8px;padding-top:8px;border-top:1px dashed #E2E8F0}
+.prod .rows dt{color:var(--muted);font-size:14px}
+.prod .rows dd{color:var(--ink)}
+.prod .role{margin-top:auto;padding:10px 12px;border-radius:12px;font-size:15px;line-height:1.45}
+.role.a{background:#FFFBEB;color:#92400E;border:1px solid #FDE68A}
+.role.g{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
+.role.s{background:#F0F9FF;color:#075985;border:1px solid #BAE6FD}
+.sold{font-size:13px;color:var(--muted)}
+
+/* ---------- S3 matrix ---------- */
+.mx{display:grid;grid-template-columns:200px 1fr 1fr;gap:12px}
+.mx .h{padding:12px 16px;border-radius:14px;color:#fff;font-weight:600;font-size:18px;display:flex;align-items:center;gap:10px}
+.mx .h.n{background:linear-gradient(120deg,#0284C7,#38BDF8)}
+.mx .h.e{background:linear-gradient(120deg,#047857,#10B981)}
+.mx .h svg{width:22px;height:22px;flex:none;stroke:#fff;stroke-width:2.2}
+.mx .h small{font-weight:400;font-size:14px;opacity:.9}
+.mx .rh{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.mx .rh b{font-size:17px;color:var(--ink);line-height:1.3}
+.mx .rh .mini{transform:scale(.62);transform-origin:left center;margin-right:-30px}
+.mx .cl{padding:10px 16px;font-size:15px;line-height:1.45}
+.mx .cl p+p{margin-top:4px}
+.mx .cl .k{color:var(--muted);font-size:13.5px;margin-right:6px}
+.mx .cl .of{display:inline-block;margin-top:6px}
+
+/* ---------- S4 cycle ---------- */
+.cyc{display:grid;grid-template-columns:520px 1fr;gap:28px;align-items:center;height:100%}
+.orbit{position:relative;width:520px;height:500px}
+.orbit .track{position:absolute;left:70px;top:60px;width:380px;height:380px;border-radius:50%;border:2px dashed #A7F3D0}
+.orbit .spin{position:absolute;left:70px;top:60px;width:380px;height:380px;animation:spin 12s linear infinite}
+.orbit .spin i{position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 5px rgba(16,185,129,.2),0 0 16px #10B981}
+.orbit .core{position:absolute;left:50%;top:50%;width:170px;height:170px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#10B981,#065F46);color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 0 0 14px rgba(16,185,129,.1);animation:ping 2.4s infinite}
+.orbit .core b{display:block;font-family:var(--num);font-size:24px}
+.orbit .core span{font-size:13.5px;opacity:.9;line-height:1.4;display:block;margin-top:2px}
+.nd{position:absolute;transform:translate(-50%,-50%);width:150px;padding:8px 10px;border-radius:14px;background:#fff;border:1.5px solid #A7F3D0;text-align:center;box-shadow:0 10px 22px -14px rgba(4,120,87,.6)}
+.slide.active .nd{animation:pop .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--d) * 120ms + 200ms)}
+.nd .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--g);color:#fff;font-family:var(--num);font-weight:700;font-size:13px;margin-bottom:3px}
+.nd b{display:block;font-size:15px;color:var(--ink);line-height:1.3}
+.nd small{display:block;font-size:12.5px;color:var(--muted)}
+.nd.re{border-color:#FDE68A}.nd.re .n{background:var(--amber)}
+.legend{display:flex;flex-direction:column;gap:9px}
+.lg{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:10px 14px}
+.lg .n{width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-family:var(--num);font-weight:700;font-size:14px}
+.lg.re .n{background:var(--amber)}
+.lg b{font-size:16px;color:var(--ink);display:block;line-height:1.35}
+.lg span{font-size:14px;color:var(--body);line-height:1.4;display:block}
+
+/* ---------- S5/S6 flow ---------- */
+.flow{display:grid;grid-template-columns:230px 40px 250px 40px 1fr;align-items:center;height:100%}
+.srcs{display:flex;flex-direction:column;gap:9px}
+.srcs .s{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:15px;color:var(--ink)}
+.srcs .s .ico{width:32px;height:32px;border-radius:10px}
+.srcs .s .ico svg{width:17px;height:17px}
+.arrow{height:3px;background:repeating-linear-gradient(90deg,#10B981 0 12px,transparent 12px 24px);animation:dash .8s linear infinite;position:relative}
+.arrow::after{content:"";position:absolute;right:-2px;top:-5px;border:6.5px solid transparent;border-left:9px solid #10B981}
+.callc{padding:20px;text-align:center;background:linear-gradient(160deg,#065F46,#047857);border:0;color:#D1FAE5}
+.callc .ico{margin:0 auto 10px;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.14);box-shadow:none;animation:ping 2.2s infinite}
+.callc .ico svg{width:26px;height:26px}
+.callc b{display:block;font-size:20px;color:#fff;line-height:1.35}
+.callc p{font-size:14.5px;line-height:1.5;margin-top:8px}
+.callc .tm{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:13.5px;color:#fff}
+.outs{display:flex;flex-direction:column;gap:10px}
+.out{display:grid;grid-template-columns:150px 1fr 118px;gap:14px;align-items:center;padding:11px 16px;border-left:5px solid var(--g2)}
+.out.s{border-left-color:var(--sky)}.out.a{border-left-color:var(--amber)}.out.m{border-left-color:#94A3B8}.out.c{border-left-color:var(--coral)}
+.out b{font-size:16.5px;color:var(--ink);line-height:1.3}
+.out p{font-size:14.5px;line-height:1.45;color:var(--body)}
+.out .day{font-family:var(--num);font-size:13.5px;font-weight:600;text-align:right;color:var(--g)}
+.out.s .day{color:var(--sky)}.out.a .day{color:var(--amber)}.out.m .day{color:#64748B}.out.c .day{color:var(--coral)}
+
+/* S6 upsell */
+.ex2{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;height:100%;align-items:center}
+.ladder{display:flex;flex-direction:column;gap:10px}
+.rung{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;padding:12px 16px}
+.rung .st{font-family:var(--num);font-weight:700;font-size:13px;color:#fff;border-radius:10px;padding:6px 0;text-align:center;background:var(--g)}
+.rung b{font-size:16.5px;color:var(--ink);display:block;line-height:1.35}
+.rung span{font-size:14.5px;color:var(--body);line-height:1.45;display:block}
+.up{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:15px}
+.up th{font-size:13.5px;color:var(--muted);font-weight:500;text-align:left;padding:0 14px}
+.up td{background:#fff;padding:12px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);line-height:1.45;color:var(--ink);vertical-align:middle}
+.up td:first-child{border-left:1px solid var(--line);border-radius:14px 0 0 14px;font-weight:600}
+.up td:last-child{border-right:1px solid var(--line);border-radius:0 14px 14px 0}
+.up .arr{color:var(--g);font-weight:700;font-size:18px;text-align:center;padding:12px 4px}
+.up .bill{font-family:var(--num);font-weight:600;color:var(--coral);white-space:nowrap}
+
+/* ---------- S7 benefits ---------- */
+.ben{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bc{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.bc .hd{display:flex;align-items:center;gap:12px}
+.bc h3{font-size:19px;color:var(--ink);font-weight:600;line-height:1.3}
+.bc .lbl{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--muted);margin-top:4px}
+.bc ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.bc li{font-size:15px;line-height:1.45;padding-left:18px;position:relative;color:var(--body)}
+.bc li::before{content:"";position:absolute;left:3px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--g2)}
+.bc .kpi li::before{background:var(--coral);border-radius:2px}
+.bc .quote{font-size:14.5px;line-height:1.5;padding:9px 12px;border-radius:12px;background:var(--mint);color:#065F46;border:1px solid #A7F3D0}
+
+/* ---------- S8 aftercare timeline ---------- */
+.tl{position:relative;padding-left:190px}
+.tl .axis{position:relative;height:30px;margin-bottom:8px}
+.tl .axis span{position:absolute;transform:translateX(-50%);font-family:var(--num);font-size:13px;font-weight:600;color:var(--muted)}
+.tl .row{position:relative;height:112px;margin-bottom:12px}
+.tl .row .name{position:absolute;left:-190px;top:0;bottom:0;width:174px;display:flex;flex-direction:column;justify-content:center;padding:0 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.tl .row .name b{font-size:16px;color:var(--ink);line-height:1.3}
+.tl .row .name small{font-size:13px;color:var(--muted);line-height:1.35}
+.tl .bar{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:6px;background:#E2E8F0;overflow:hidden}
+.tl .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#A7F3D0,#10B981);transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.7,.2,1) both}
+.tl .bar i.out{background:linear-gradient(90deg,#FDE68A,#F59E0B)}
+.tp{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center}
+.tp .dot{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--g);z-index:1}
+.tp.call .dot{border-color:var(--coral);background:#FFE4E6}
+.tp.line .dot{border-color:#06C755;background:#DCFCE7}
+.tp .t{position:absolute;width:128px;text-align:center;font-size:12.5px;line-height:1.3;color:var(--ink)}
+.tp .t b{display:block;font-family:var(--num);font-size:12.5px;color:var(--g)}
+.tp.call .t b{color:var(--coral)}
+.tp.line .t b{color:#059669}
+.tp.up .t{bottom:16px}.tp.dn .t{top:16px}
+.keys{display:flex;gap:18px;justify-content:flex-end;font-size:13.5px;color:var(--muted);margin-top:2px}
+.keys span{display:flex;align-items:center;gap:6px}
+.keys i{width:12px;height:12px;border-radius:50%;border:3px solid}
+
+/* ---------- S9 scripts ---------- */
+.scr{display:grid;grid-template-columns:1fr 1fr;gap:22px;height:100%}
+.chat{padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.chat .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #E2E8F0}
+.chat .top b{font-size:16px;color:var(--ink)}
+.bub{max-width:88%;padding:8px 13px;border-radius:14px;font-size:14.5px;line-height:1.5}
+.bub.ai{background:#ECFDF5;color:#064E3B;border-top-left-radius:4px}
+.bub.cu{align-self:flex-end;background:#F1F5F9;color:var(--ink);border-top-right-radius:4px}
+.bub.ai::before{content:"AI · ";font-weight:600;color:var(--g)}
+.chat .sum{margin-top:auto;padding:9px 12px;border-radius:12px;background:#FFFBEB;border:1px solid #FDE68A;font-size:14px;line-height:1.5;color:#78350F}
+.chat .sum b{color:#92400E}
+
+/* ---------- S10 guardrails ---------- */
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gi{padding:16px 18px;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.gi h3{font-size:17px;color:#F8FAFC;font-weight:600;line-height:1.35}
+.gi p{font-size:14.5px;line-height:1.5;color:#CBD5E1;margin-top:3px}
+.slide.dark .card{background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-color:rgba(110,231,183,.22);box-shadow:none}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.say .card{padding:14px 18px}
+.say h4{font-size:15px;font-weight:600;margin-bottom:6px}
+.say .no h4{color:#FDA4AF}.say .ok h4{color:#6EE7B7}
+.say p{font-size:14.5px;line-height:1.55;color:#E2E8F0}
+.say .no p{text-decoration:line-through;text-decoration-color:rgba(253,164,175,.7);color:#CBD5E1}
+
+/* ---------- S11 pilot ---------- */
+.pil{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;height:100%;align-items:center}
+.weeks{display:flex;flex-direction:column;gap:10px}
+.wk{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:center;padding:12px 16px}
+.wk .w{font-family:var(--num);font-weight:700;font-size:14px;color:#fff;background:var(--g);border-radius:10px;padding:8px 0;text-align:center}
+.wk b{font-size:16.5px;color:var(--ink);display:block;line-height:1.35}
+.wk span{font-size:14.5px;color:var(--body);line-height:1.45;display:block}
+.side{display:flex;flex-direction:column;gap:14px}
+.side .card{padding:16px 18px}
+.side h4{font-size:16px;color:var(--ink);font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.kp span{font-size:14.5px;color:var(--body);padding-left:16px;position:relative;line-height:1.45}
+.kp span::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:2px;background:var(--coral)}
+.need span::before{background:var(--g2);border-radius:50%}
+
+.progress{position:fixed;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#10B981,#5EEAD4);transition:width .4s;z-index:9}
+.hint{position:fixed;right:16px;bottom:12px;font-size:12px;color:rgba(255,255,255,.55);transition:opacity .6s;z-index:9;font-family:var(--th)}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 COVER -->
+<section class="slide dark s1">
+  <div class="wrap">
+    <div>
+      <div class="for a" style="--d:0">PROPOSAL · AI OUTBOUND CALL</div>
+      <h1 class="a" style="--d:1">วงจรโทรออก + โมเดลบริการ<br><em>3 สินค้าขายดี</em> ของ<br>ULTIMATE INNOTECH</h1>
+      <p class="lead a" style="--d:2">จับคู่สินค้ากับลูกค้าใหม่และลูกค้าเดิม · โทรตามจังหวะที่ลูกค้ากำลังจะทานหมด · ดูแลหลังซื้อด้วย AI Call + LINE</p>
+      <div class="pills a" style="--d:3">
+        <span class="pill">ชุดคู่ MuniPlus + PHYTO5</span>
+        <span class="pill">NKC-Oils</span>
+        <span class="pill">PHYTO5</span>
+      </div>
+    </div>
+    <div class="trio a" style="--d:2">
+      <div class="ring"></div>
+      <div class="hub"><div><b>AI Call</b><span>โทร · ดูแล · ซื้อซ้ำ</span></div></div>
+      <div class="p p1"><div style="display:flex;gap:4px"><div class="jar mp"><div class="cap"></div><div class="bt"><div class="lb">MP</div></div></div><div class="jar p5"><div class="cap"></div><div class="bt"><div class="lb">P5</div></div></div></div><span>ชุดคู่ ฿2,450</span></div>
+      <div class="p p2"><div class="box">NKC<br>Oils<small>30 ซอฟต์เจล</small></div><span>NKC-Oils ฿530</span></div>
+      <div class="p p3"><div class="jar p5"><div class="cap"></div><div class="bt"><div class="lb">P5</div></div></div><span>PHYTO5 ฿1,230</span></div>
+    </div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span class="src">จัดทำเพื่อเสนอ ULTIMATE INNOTECH · ภาพสินค้าเป็นภาพวาดประกอบ</span><span class="pg"></span></div>
+</section>
+
+<!-- 2 PRODUCTS -->
+<section class="slide light">
+  <div class="pad">
+    <div class="eyebrow a" style="--d:0">01 · สินค้าหลัก<span class="kick">3 ตัวที่ขายดีที่สุดในร้าน</span></div>
+    <h2 class="title a" style="--d:1">รู้จังหวะการทานหมด = <em>รู้ว่าควรโทรวันไหน</em></h2>
+    <div class="body">
+      <div class="prods">
+        <div class="card prod a" style="--d:2">
+          <div class="hd"><div style="display:flex;gap:2px;transform:scale(.8);transform-origin:left"><div class="jar mp"><div class="cap"></div><div class="bt"><div class="lb">MP</div></div></div><div class="jar p5"><div class="cap"></div><div class="bt"><div class="lb">P5</div></div></div></div>
+            <div style="margin-left:-28px"><h3>ชุดคู่ MuniPlus + PHYTO5</h3><div class="price"><b>฿2,450</b><s>฿3,180</s></div><div class="sold">ขายแล้ว 22.6K · อันดับ 1</div></div></div>
+          <dl class="rows">
+            <div><dt>วิธีทาน</dt><dd>MuniPlus 2 แคปซูลก่อนนอน · PHYTO5 วันละ 1 เม็ด</dd></div>
+            <div><dt>ทานได้</dt><dd>MuniPlus ≈ 15 วัน/กระปุก · PHYTO5 30 วัน/กระปุก</dd></div>
+          </dl>
+          <div class="role g"><b>บทบาท:</b> สินค้าหลัก ยอดต่อบิลสูงสุด → ปลายทางของการอัปเกรด</div>
+        </div>
+        <div class="card prod a" style="--d:3">
+          <div class="hd"><div class="box" style="transform:scale(.8);transform-origin:left;margin-right:-16px">NKC<br>Oils<small>30 ซอฟต์เจล</small></div>
+            <div><h3>NKC-Oils</h3><div class="price"><b>฿530</b><s>฿790</s></div><div class="sold">ขายแล้ว 14.8K</div></div></div>
+          <dl class="rows">
+            <div><dt>วิธีทาน</dt><dd>1 ซอฟต์เจล หลังอาหารเช้าและเย็น</dd></div>
+            <div><dt>ทานได้</dt><dd>30 ซอฟต์เจล ≈ 15 วัน</dd></div>
+          </dl>
+          <div class="role a"><b>บทบาท:</b> สินค้าเปิดทาง ราคาเข้าถึงง่าย เหมาะเสนอลูกค้าใหม่</div>
+        </div>
+        <div class="card prod a" style="--d:4">
+          <div class="hd"><div class="jar p5" style="transform:scale(.8);transform-origin:left;margin-right:-12px"><div class="cap"></div><div class="bt"><div class="lb">P5</div></div></div>
+            <div><h3>PHYTO5</h3><div class="price"><b>฿1,230</b><s>฿1,590</s></div><div class="sold">ขายแล้ว 11.4K</div></div></div>
+          <dl class="rows">
+            <div><dt>วิธีทาน</dt><dd>วันละ 1 เม็ด</dd></div>
+            <div><dt>ทานได้</dt><dd>30 เม็ด = 30 วัน</dd></div>
+          </dl>
+          <div class="role s"><b>บทบาท:</b> ทานง่ายวันละเม็ด ซื้อซ้ำรายเดือน → ต่อยอดเป็นชุดคู่</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span class="src">ราคา/ยอดขาย: หน้าร้านออนไลน์ ULTIMATE INNOTECH TH (2 ธ.ค. 2026) · วิธีทาน/ขนาดบรรจุ: ultimateinnotech.com · จำนวนวัน = คำนวณจากวิธีทาน</span><span class="pg"></span></div>
+</section>
+
+<!-- 3 MATCHING -->
+<section class="slide light">
+  <div class="pad">
+    <div class="eyebrow a" style="--d:0">02 · Product Matching<span class="kick">สินค้า × กลุ่มลูกค้า</span></div>
+    <h2 class="title a" style="--d:1">ลูกค้าใหม่เริ่มที่<em>ของทานง่าย ราคาเบา</em> · ลูกค้าเดิม<em>ซื้อซ้ำและอัปเกรดเป็นชุด</em></h2>
+    <div class="body">
+      <div class="mx">
+        <div></div>
+        <div class="h n a" style="--d:2"><span data-i="userplus"></span>ลูกค้าใหม่ <small>· ทักแชต / แอดไลน์ / ฟอร์มโฆษณา ยังไม่เคยซื้อ</small></div>
+        <div class="h e a" style="--d:2"><span data-i="users"></span>ลูกค้าเดิม <small>· เคยซื้อ / สมาชิก</small></div>
+
+        <div class="card rh a" style="--d:3"><b>NKC-Oils<br><span class="tag a">฿530</span></b></div>
+        <div class="card cl a" style="--d:3"><p><span class="k">เสนอให้</span>คนที่ทักถามเรื่องน้ำมันสกัด / ดูแลสุขภาพองค์รวม และอยากลองก่อน</p><p><span class="k">จุดขาย</span>ราคาลองได้ · ทาน 2 เวลาหลังอาหาร</p><span class="tag a of">ข้อเสนอ: ลอง 1 กระปุก (≈15 วัน)</span></div>
+        <div class="card cl a" style="--d:3"><p><span class="k">โทรเมื่อ</span>วันที่ 12 หลังได้รับของ (ก่อนหมด 3 วัน)</p><p><span class="k">จุดขาย</span>ทานต่อเนื่องไม่ขาดช่วง</p><span class="tag g of">ข้อเสนอ: ซื้อซ้ำ / รับคู่กับ PHYTO5</span></div>
+
+        <div class="card rh a" style="--d:4"><b>PHYTO5<br><span class="tag s">฿1,230</span></b></div>
+        <div class="card cl a" style="--d:4"><p><span class="k">เสนอให้</span>วัยทำงาน คนทานผักผลไม้น้อย อยากได้ตัวที่ทานง่าย</p><p><span class="k">จุดขาย</span>ผัก ผลไม้ สมุนไพร 5 สี มากกว่า 40 ชนิด วันละเม็ด</p><span class="tag s of">ข้อเสนอ: 1 กระปุก ทานครบเดือน</span></div>
+        <div class="card cl a" style="--d:4"><p><span class="k">โทรเมื่อ</span>วันที่ 25 (ก่อนหมด 5 วัน)</p><p><span class="k">จุดขาย</span>เพิ่ม MuniPlus ทานก่อนนอน เป็นชุดคู่</p><span class="tag g of">ข้อเสนอ: อัปเกรดเป็นชุดคู่ ฿2,450</span></div>
+
+        <div class="card rh a" style="--d:5"><b>ชุดคู่<br>MuniPlus+PHYTO5<br><span class="tag g">฿2,450</span></b></div>
+        <div class="card cl a" style="--d:5"><p><span class="k">เสนอให้</span>ลูกค้าใหม่ที่ถามละเอียด ตั้งใจดูแลสุขภาพจริงจัง</p><p><span class="k">จุดขาย</span>ครบ 2 ช่วงเวลา (กลางวัน + ก่อนนอน) ราคาชุด</p><span class="tag g of">ข้อเสนอ: ชุดคู่ จากปกติ ฿3,180</span></div>
+        <div class="card cl a" style="--d:5"><p><span class="k">โทรเมื่อ</span>วันที่ 12 (MuniPlus ใกล้หมด) และวันที่ 25</p><p><span class="k">จุดขาย</span>รับชุดถัดไปก่อนหมด + แนะนำ NKC-Oils เสริม</p><span class="tag v of">ข้อเสนอ: ชุดรอบถัดไป + NKC-Oils</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span class="src">กลุ่มเป้าหมาย/ข้อเสนอเป็นข้อเสนอแนะของเรา ให้ทีมร้านปรับตามนโยบายและโปรโมชันจริง</span><span class="pg"></span></div>
+</section>
+
+<!-- 4 CYCLE -->
+<section class="slide light">
+  <div class="pad">
+    <div class="eyebrow a" style="--d:0">03 · Outbound Call Cycle<span class="kick">วงจรโทรออกที่หมุนต่อเนื่อง</span></div>
+    <h2 class="title a" style="--d:1">ได้รายชื่อ → ขาย → ดูแล → <em>ซื้อซ้ำก่อนหมด</em> แล้ววนรอบใหม่</h2>
+    <div class="body">
+      <div class="cyc">
+        <div class="orbit">
+          <div class="track"></div><div class="spin"><i></i></div>
+          <div class="core"><div><b>AI Call</b><span>+ LINE<br>บันทึกทุกสายเอง</span></div></div>
+          <div class="nd" style="left:260px;top:60px;--d:1"><span class="n">1</span><b>ได้รายชื่อ</b><small>แชต · แอดไลน์ · ฟอร์ม</small></div>
+          <div class="nd" style="left:430px;top:155px;--d:2"><span class="n">2</span><b>โทรครั้งแรก</b><small>ภายใน 5 นาที</small></div>
+          <div class="nd" style="left:430px;top:345px;--d:3"><span class="n">3</span><b>ส่งข้อมูล + ลิงก์</b><small>ทาง LINE หลังวางสาย</small></div>
+          <div class="nd" style="left:260px;top:440px;--d:4"><span class="n">4</span><b>สั่งซื้อ</b><small>D0</small></div>
+          <div class="nd" style="left:90px;top:345px;--d:5"><span class="n">5</span><b>ดูแลหลังซื้อ</b><small>D+3 · D+7</small></div>
+          <div class="nd re" style="left:90px;top:155px;--d:6"><span class="n">6</span><b>เตือนก่อนหมด</b><small>D+12 / D+25 → กลับข้อ 4</small></div>
+        </div>
+        <div class="legend">
+          <div class="card lg a" style="--d:2"><span class="n">1</span><div><b>รวมรายชื่อไว้ที่เดียว</b><span>ทักแชตร้าน · แอดไลน์ · ฟอร์มโฆษณา · รายชื่อสมาชิกเดิม</span></div><span class="tag s">ใหม่ + เดิม</span></div>
+          <div class="card lg a" style="--d:3"><span class="n">2</span><div><b>AI โทรทันทีขณะลูกค้ายังสนใจ</b><span>ถามความต้องการ แนะนำสินค้าที่ตรง ตอบวิธีทาน/ราคา</span></div><span class="tag g">09:00–19:00</span></div>
+          <div class="card lg a" style="--d:4"><span class="n">3</span><div><b>วางสายแล้วส่งข้อมูลต่อ</b><span>รูปสินค้า · วิธีทาน · ลิงก์สั่งซื้อ / สมัครสมาชิก</span></div><span class="tag g">LINE</span></div>
+          <div class="card lg a" style="--d:5"><span class="n">5</span><div><b>ดูแลหลังซื้อ</b><span>ได้รับของไหม · ทานสม่ำเสมอไหม · มีคำถามส่งต่อทีม</span></div><span class="tag c">ตามวัน</span></div>
+          <div class="card lg re a" style="--d:6"><span class="n">6</span><div><b>โทรก่อนสินค้าหมด</b><span>ซื้อซ้ำตัวเดิม หรือเสนอชุดคู่ — ลูกค้าเดิมเข้าวงรอบใหม่</span></div><span class="tag a">ซื้อซ้ำ</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span class="src">D = วันที่ลูกค้าได้รับสินค้า · ระบบโทรเฉพาะ 09:00–19:00 ไม่โทรวันหยุด</span><span class="pg"></span></div>
+</section>
+
+<!-- 5 NEW CUSTOMER FLOW -->
+<section class="slide light">
+  <div class="pad">
+    <div class="eyebrow a" style="--d:0">04 · Service Flow<span class="kick">ลูกค้าใหม่</span></div>
+    <h2 class="title a" style="--d:1">ลูกค้าใหม่ 1 คน <em>ทุกผลสายมีขั้นต่อไปเสมอ</em></h2>
+    <div class="body">
+      <div class="flow">
+        <div class="srcs">
+          <div class="card s a" style="--d:2"><span class="ico s"><span data-i="msg"></span></span>ทักแชตร้านออนไลน์</div>
+          <div class="card s a" style="--d:3"><span class="ico"><span data-i="userplus"></span></span>แอดไลน์ / ขอข้อมูล</div>
+          <div class="card s a" style="--d:4"><span class="ico a"><span data-i="form"></span></span>ฟอร์มโฆษณา</div>
+          <div class="card s a" style="--d:5"><span class="ico v"><span data-i="users"></span></span>สมาชิกแนะนำต่อ</div>
+        </div>
+        <div class="arrow a" style="--d:5"></div>
+        <div class="card callc a" style="--d:6"><span class="ico"><span data-i="phone"></span></span><b>AI โทรครั้งแรก</b><p>ถามว่าสนใจเรื่องอะไร<br>→ จับคู่ NKC-Oils / PHYTO5 / ชุดคู่<br>→ ตอบวิธีทาน ราคา</p><span class="tm">ภายใน 5 นาทีหลังได้เบอร์</span></div>
+        <div class="arrow a" style="--d:7"></div>
+        <div class="outs">
+          <div class="card out a" style="--d:7"><b>สนใจ / สั่งเลย</b><p>ส่งลิงก์สั่งซื้อทาง LINE · ตั้งนัดดูแลหลังซื้อ</p><span class="day">D0 → D+3</span></div>
+          <div class="card out s a" style="--d:8"><b>ขอข้อมูลก่อน</b><p>ส่งรูป + วิธีทาน + รีวิว ทาง LINE แล้วโทรถามอีกครั้ง</p><span class="day">โทรซ้ำ +2 วัน</span></div>
+          <div class="card out a a" style="--d:9"><b>ไม่สะดวกคุย</b><p>นัดเวลาที่ลูกค้าสะดวก AI โทรกลับตามนัด</p><span class="day">ตามเวลานัด</span></div>
+          <div class="card out m a" style="--d:10"><b>ไม่รับสาย</b><p>โทรซ้ำตามรอบ · ส่ง SMS/LINE แทนถ้าไม่ติด</p><span class="day">สูงสุด 3 รอบ</span></div>
+          <div class="card out c a" style="--d:11"><b>ไม่สนใจ / ขอไม่ให้โทร</b><p>หยุดโทรอัตโนมัติทันที (กด 9 ได้ทุกสาย)</p><span class="day">ปิดรายชื่อ</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span class="src">สถานะทุกสายบันทึกเข้าตารางลูกค้าอัตโนมัติ: ลูกค้าใหม่ → ติดตาม → เป็นลูกค้าแล้ว / ไม่สนใจ</span><span class="pg"></span></div>
+</section>
+
+<!-- 6 EXISTING CUSTOMER FLOW -->
+<section class="slide light">
+  <div class="pad">
+    <div class="eyebrow a" style="--d:0">05 · Service Flow<span class="kick">ลูกค้าเดิม</span></div>
+    <h2 class="title a" style="--d:1">ลูกค้าเดิม: <em>ดูแล → ซื้อซ้ำ → อัปเกรด</em> ไม่ต้องหาลูกค้าใหม่ทุกครั้ง</h2>
+    <div class="body">
+      <div class="ex2">
+        <div class="ladder">
+          <div class="card rung a" style="--d:2"><span class="st">D+3</span><div><b>โทรดูแล: ได้รับของแล้วไหม</b><span>ทวนวิธีทาน · ตอบคำถาม · คำถามเชิงการแพทย์ส่งต่อทีม</span></div></div>
+          <div class="card rung a" style="--d:3"><span class="st" style="background:#059669">D+7</span><div><b>LINE: ทานสม่ำเสมอไหม</b><span>ข้อความสั้น ไม่รบกวน ลูกค้าตอบกลับในแชตได้</span></div></div>
+          <div class="card rung a" style="--d:4"><span class="st" style="background:var(--amber)">ก่อนหมด</span><div><b>โทรเตือนซื้อซ้ำ</b><span>NKC-Oils / MuniPlus วันที่ 12 · PHYTO5 วันที่ 25</span></div></div>
+          <div class="card rung a" style="--d:5"><span class="st" style="background:var(--coral)">อัปเกรด</span><div><b>เสนอสินค้าถัดไปที่เข้าคู่กัน</b><span>เสนอครั้งเดียวต่อสาย ไม่ตื๊อ ลูกค้าปฏิเสธ = ซื้อซ้ำตัวเดิม</span></div></div>
+        </div>
+        <div>
+          <table class="up a" style="--d:4">
+            <thead><tr><th>ซื้ออยู่</th><th></th><th>เสนอต่อ</th><th>ยอดบิล</th></tr></thead>
+            <tbody>
+              <tr><td>NKC-Oils</td><td class="arr">→</td><td>NKC-Oils รอบถัดไป + ลอง PHYTO5</td><td class="bill">฿530 → ฿1,760</td></tr>
+              <tr><td>PHYTO5</td><td class="arr">→</td><td>อัปเกรดเป็นชุดคู่ MuniPlus + PHYTO5</td><td class="bill">฿1,230 → ฿2,450</td></tr>
+              <tr><td>ชุดคู่</td><td class="arr">→</td><td>ชุดรอบถัดไป + NKC-Oils</td><td class="bill">฿2,450 → ฿2,980</td></tr>
+              <tr><td>ไม่ซื้อต่อ</td><td class="arr">→</td><td>ถามเหตุผล บันทึกไว้ โทรอีกครั้ง 30 วัน</td><td class="bill" style="color:#64748B">—</td></tr>
+            </tbody>
+          </table>
+          <p class="a" style="--d:5;font-size:13.5px;color:var(--muted);margin-top:4px">ยอดบิล = ราคาหน้าร้านออนไลน์ปัจจุบันรวมกัน (ยังไม่รวมโปร/ส่วนลดสมาชิก)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span class="src">ลูกค้าเดิม = มีประวัติซื้อ / เป็นสมาชิก · ต้องมีความยินยอมรับการติดต่อตาม PDPA</span><span class="pg"></span></div>
+</section>
+
+<!-- 7 BENEFITS & OUTCOME -->
+<section class="slide light">
+  <div class="pad">
+    <div class="eyebrow a" style="--d:0">06 · Benefits & Outcome<span class="kick">ลูกค้าได้อะไร · ร้านได้อะไร</span></div>
+    <h2 class="title a" style="--d:1">ประโยชน์ที่ <em>AI พูดได้</em> และผลลัพธ์ที่ <em>ร้านวัดได้</em></h2>
+    <div class="body">
+      <div class="ben">
+        <div class="card bc a" style="--d:2">
+          <div class="hd"><span class="ico a"><span data-i="drop"></span></span><h3>NKC-Oils</h3></div>
+          <div class="quote">“น้ำมันธรรมชาติและสารสกัด 14 ชนิด … ช่วยดูแลหัวใจ สมอง หลอดเลือด และผิวพรรณ”</div>
+          <div class="lbl">ลูกค้าได้</div>
+          <ul><li>ลองดูแลสุขภาพด้วยงบ ฿530</li><li>ทานง่าย หลังอาหาร 2 เวลา</li></ul>
+          <div class="lbl">ร้านวัดผล</div>
+          <ul class="kpi"><li>อัตราปิดการขายสายแรก</li><li>% ซื้อซ้ำรอบ 15 วัน</li></ul>
+        </div>
+        <div class="card bc a" style="--d:3">
+          <div class="hd"><span class="ico"><span data-i="leaf"></span></span><h3>PHYTO5</h3></div>
+          <div class="quote">“ผัก ผลไม้ และสมุนไพร 5 สี มากกว่า 40 ชนิด” · วันละ 1 เม็ด</div>
+          <div class="lbl">ลูกค้าได้</div>
+          <ul><li>ตัวช่วยสำหรับคนทานผักผลไม้ไม่พอ</li><li>1 กระปุกครบ 1 เดือนพอดี</li></ul>
+          <div class="lbl">ร้านวัดผล</div>
+          <ul class="kpi"><li>% ซื้อซ้ำตรงรอบ 30 วัน</li><li>% อัปเกรดเป็นชุดคู่</li></ul>
+        </div>
+        <div class="card bc a" style="--d:4">
+          <div class="hd"><span class="ico c"><span data-i="gift"></span></span><h3>ชุดคู่ MuniPlus + PHYTO5</h3></div>
+          <div class="quote">PHYTO5 ระหว่างวัน + MuniPlus 2 แคปซูลก่อนนอน · ราคาชุด ฿2,450</div>
+          <div class="lbl">ลูกค้าได้</div>
+          <ul><li>ดูแลครบ 2 ช่วงเวลาในชุดเดียว</li><li>ราคาชุดจากปกติ ฿3,180</li></ul>
+          <div class="lbl">ร้านวัดผล</div>
+          <ul class="kpi"><li>ยอดต่อบิลเฉลี่ย</li><li>รายได้ต่อลูกค้าต่อเดือน</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span class="src">ข้อความในเครื่องหมายคำพูด = ข้อความบน ultimateinnotech.com · บทโทรใช้เฉพาะข้อความที่แบรนด์อนุมัติ</span><span class="pg"></span></div>
+</section>
+
+<!-- 8 AFTERCARE DAYS -->
+<section class="slide light">
+  <div class="pad">
+    <div class="eyebrow a" style="--d:0">07 · Aftercare Days<span class="kick">ตารางดูแลหลังซื้อ</span></div>
+    <h2 class="title a" style="--d:1">โทรตาม<em>วันที่สินค้าจะหมดจริง</em> ของแต่ละตัว</h2>
+    <div class="body">
+      <div class="tl">
+        <div class="axis a" style="--d:2">
+          <span style="left:0%">D0</span><span style="left:10%">D+3</span><span style="left:23.3%">D+7</span><span style="left:40%">D+12</span><span style="left:50%">D+15</span><span style="left:83.3%">D+25</span><span style="left:100%">D+30</span>
+        </div>
+        <div class="row a" style="--d:3">
+          <div class="name"><b>NKC-Oils</b><small>หมดวันที่ 15</small></div>
+          <div class="bar"><i style="width:50%"></i></div>
+          <div class="tp line up" style="left:0%"><span class="dot"></span><span class="t"><b>D0 · LINE</b>ยืนยันออเดอร์</span></div>
+          <div class="tp call dn" style="left:10%"><span class="dot"></span><span class="t"><b>D+3 · โทร</b>ได้รับของ · วิธีทาน</span></div>
+          <div class="tp line up" style="left:23.3%"><span class="dot"></span><span class="t"><b>D+7 · LINE</b>ทานสม่ำเสมอไหม</span></div>
+          <div class="tp call dn" style="left:40%"><span class="dot"></span><span class="t"><b>D+12 · โทร</b>เตือนซื้อซ้ำ</span></div>
+          <div class="tp call up" style="left:60%"><span class="dot"></span><span class="t"><b>D+18 · โทร</b>ยังไม่สั่ง → ถามเหตุผล</span></div>
+        </div>
+        <div class="row a" style="--d:4">
+          <div class="name"><b>PHYTO5</b><small>หมดวันที่ 30</small></div>
+          <div class="bar"><i style="width:100%"></i></div>
+          <div class="tp line up" style="left:0%"><span class="dot"></span><span class="t"><b>D0 · LINE</b>ยืนยันออเดอร์</span></div>
+          <div class="tp call dn" style="left:10%"><span class="dot"></span><span class="t"><b>D+3 · โทร</b>ได้รับของ · วิธีทาน</span></div>
+          <div class="tp line up" style="left:33.3%"><span class="dot"></span><span class="t"><b>D+10 · LINE</b>ทานสม่ำเสมอไหม</span></div>
+          <div class="tp call dn" style="left:83.3%"><span class="dot"></span><span class="t"><b>D+25 · โทร</b>ซื้อซ้ำ / เสนอชุดคู่</span></div>
+        </div>
+        <div class="row a" style="--d:5">
+          <div class="name"><b>ชุดคู่</b><small>MuniPlus 15 วัน · PHYTO5 30 วัน</small></div>
+          <div class="bar"><i style="width:100%"></i><i class="out" style="width:50%"></i></div>
+          <div class="tp line up" style="left:0%"><span class="dot"></span><span class="t"><b>D0 · LINE</b>ยืนยันออเดอร์</span></div>
+          <div class="tp call dn" style="left:10%"><span class="dot"></span><span class="t"><b>D+3 · โทร</b>วิธีทาน 2 ตัว</span></div>
+          <div class="tp line up" style="left:23.3%"><span class="dot"></span><span class="t"><b>D+7 · LINE</b>ทานสม่ำเสมอไหม</span></div>
+          <div class="tp call dn" style="left:40%"><span class="dot"></span><span class="t"><b>D+12 · โทร</b>MuniPlus ใกล้หมด</span></div>
+          <div class="tp call up" style="left:83.3%"><span class="dot"></span><span class="t"><b>D+25 · โทร</b>ชุดรอบถัดไป + NKC</span></div>
+        </div>
+        <div class="keys a" style="--d:6"><span><i style="border-color:var(--coral);background:#FFE4E6"></i>AI โทร</span><span><i style="border-color:#06C755;background:#DCFCE7"></i>ข้อความ LINE</span><span><i style="border-color:#F59E0B"></i>ช่วงที่ MuniPlus หมดก่อน</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span class="src">วันหมดคำนวณจากวิธีทานบนเว็บแบรนด์ · ชุดคู่ปรับตามจำนวนกระปุกจริงในชุด · วันที่ตั้งเองได้ต่อสินค้า</span><span class="pg"></span></div>
+</section>
+
+<!-- 9 SCRIPTS -->
+<section class="slide light">
+  <div class="pad">
+    <div class="eyebrow a" style="--d:0">08 · ตัวอย่างบทโทร<span class="kick">AI คุยตามที่ลูกค้าพูดจริง ไม่อ่านสคริปต์ตายตัว</span></div>
+    <h2 class="title a" style="--d:1">สายแรกของ<em>ลูกค้าใหม่</em> · สายเตือนซื้อซ้ำของ<em>ลูกค้าเดิม</em></h2>
+    <div class="body">
+      <div class="scr">
+        <div class="card chat a" style="--d:2">
+          <div class="top"><b>ลูกค้าใหม่ · ทักถาม NKC-Oils</b><span class="tag s">ตัวอย่าง</span></div>
+          <div class="bub ai">สวัสดีค่ะ คุณสมใจใช่ไหมคะ ติดต่อจากร้าน ULTIMATE INNOTECH ค่ะ เห็นทักถาม NKC-Oils ไว้ สะดวกคุยสักครู่ไหมคะ</div>
+          <div class="bub cu">ได้ค่ะ ทานยังไงคะ</div>
+          <div class="bub ai">ครั้งละ 1 ซอฟต์เจล หลังอาหารเช้าและเย็นค่ะ กระปุกหนึ่งทานได้ประมาณ 15 วัน ถ้าทานยาประจำอยู่แนะนำปรึกษาแพทย์ก่อนนะคะ</div>
+          <div class="bub cu">ราคาเท่าไหร่คะ</div>
+          <div class="bub ai">ตอนนี้ 530 บาทค่ะ ส่งลิงก์สั่งซื้อทาง LINE ให้เลยไหมคะ</div>
+          <div class="sum"><b>สรุปสายอัตโนมัติ:</b> สนใจ · ส่งลิงก์ทาง LINE แล้ว · ตั้งโทรดูแล D+3</div>
+        </div>
+        <div class="card chat a" style="--d:3">
+          <div class="top"><b>ลูกค้าเดิม · PHYTO5 วันที่ 25</b><span class="tag g">ตัวอย่าง</span></div>
+          <div class="bub ai">สวัสดีค่ะคุณวิชัย ร้าน ULTIMATE INNOTECH ค่ะ PHYTO5 ที่รับไปน่าจะเหลืออีกไม่กี่เม็ดแล้ว ทานสะดวกไหมคะ</div>
+          <div class="bub cu">ทานทุกเช้าครับ ใกล้หมดพอดี</div>
+          <div class="bub ai">รอบนี้มีชุดคู่ MuniPlus กับ PHYTO5 ค่ะ PHYTO5 ระหว่างวัน MuniPlus ก่อนนอน ชุดละ 2,450 บาท จากปกติ 3,180 สนใจรับเป็นชุดไหมคะ</div>
+          <div class="bub cu">เอาเป็นชุดครับ</div>
+          <div class="sum"><b>สรุปสายอัตโนมัติ:</b> อัปเกรดเป็นชุดคู่ · บิล ฿1,230 → ฿2,450 · ตั้งโทร D+12 (MuniPlus)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span class="src">ชื่อลูกค้าและบทสนทนาเป็นตัวอย่างสมมติ</span><span class="pg"></span></div>
+</section>
+
+<!-- 10 GUARDRAILS -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow a" style="--d:0">09 · Guardrails<span class="kick" style="color:#94A3B8;border-left-color:#334155">กติกาที่ใส่ไว้ในบท AI</span></div>
+    <h2 class="title a" style="--d:1">ขายอาหารเสริม <em>ต้องพูดให้ถูกกฎ</em> และไม่รบกวนลูกค้า</h2>
+    <div class="body">
+      <div class="gr">
+        <div class="card gi a" style="--d:2"><span class="ico c"><span data-i="stop"></span></span><div><h3>ไม่อ้างรักษาโรค</h3><p>ไม่บอกว่ารักษา/ป้องกันโรค ไม่รับประกันผล ใช้เฉพาะข้อความที่แบรนด์อนุมัติ</p></div></div>
+        <div class="card gi a" style="--d:3"><span class="ico s"><span data-i="user"></span></span><div><h3>ถามเรื่องการแพทย์ → ส่งต่อคน</h3><p>ตั้งครรภ์ · ทานยาประจำ · โรคประจำตัว: แนะนำปรึกษาแพทย์ และส่งเรื่องให้ทีมร้าน</p></div></div>
+        <div class="card gi a" style="--d:4"><span class="ico"><span data-i="clock"></span></span><div><h3>โทรเฉพาะ 09:00–19:00</h3><p>ไม่โทรวันหยุด · จำกัดจำนวนสายต่อเบอร์ต่อวัน · แจ้งชื่อร้านตอนเปิดสาย</p></div></div>
+        <div class="card gi a" style="--d:5"><span class="ico a"><span data-i="hand"></span></span><div><h3>กด 9 เลิกรับสาย</h3><p>ลูกค้าบอกไม่สนใจหรือกด 9 = หยุดโทรอัตโนมัติทุกทางทันที</p></div></div>
+        <div class="card gi a" style="--d:6"><span class="ico v"><span data-i="shield"></span></span><div><h3>PDPA</h3><p>โทรเฉพาะรายชื่อที่ยินยอมรับการติดต่อ · บันทึกและเก็บข้อมูลตามข้อกำหนด</p></div></div>
+        <div class="card gi a" style="--d:7"><span class="ico"><span data-i="ear"></span></span><div><h3>ตรวจทุกสาย</h3><p>ฟังสายสดได้ · AI ตรวจคุณภาพรายสาย · ทีมร้านเห็นบทสนทนาย้อนหลัง</p></div></div>
+      </div>
+      <div class="say">
+        <div class="card no a" style="--d:8"><h4>✕ AI จะไม่พูด</h4><p>“ทานแล้วหายจากโรค…” · “รับรองเห็นผลใน 7 วัน” · “ไม่ต้องทานยาแล้ว”</p></div>
+        <div class="card ok a" style="--d:9"><h4>✓ AI พูดแบบนี้</h4><p>“ทานครั้งละ 1 ซอฟต์เจลหลังอาหาร ถ้าทานยาประจำอยู่แนะนำปรึกษาแพทย์ก่อนนะคะ”</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span class="src">ข้อความโฆษณาอาหารเสริมต้องเป็นไปตามที่ อย. อนุญาต — ทีมร้านตรวจบทก่อนเริ่มโทร</span><span class="pg"></span></div>
+</section>
+
+<!-- 11 PILOT -->
+<section class="slide light">
+  <div class="pad">
+    <div class="eyebrow a" style="--d:0">10 · Pilot 30 วัน<span class="kick">เริ่มเล็ก วัดผลจริง แล้วค่อยขยาย</span></div>
+    <h2 class="title a" style="--d:1">เริ่มที่<em>ลูกค้าเดิม</em>ก่อน เพราะซื้อซ้ำง่ายที่สุด</h2>
+    <div class="body">
+      <div class="pil">
+        <div class="weeks">
+          <div class="card wk a" style="--d:2"><span class="w">สัปดาห์ 1</span><div><b>ตั้งระบบ</b><span>นำเข้ารายชื่อ แยกลูกค้าใหม่/เดิม + วันที่ซื้อ · ทำบท 3 สินค้า · ทีมร้านอนุมัติข้อความ</span></div></div>
+          <div class="card wk a" style="--d:3"><span class="w">สัปดาห์ 2</span><div><b>โทรลูกค้าเดิม</b><span>ดูแลหลังซื้อ + เตือนซื้อซ้ำตามวัน · เสนอชุดคู่ให้คนที่ซื้อ PHYTO5</span></div></div>
+          <div class="card wk a" style="--d:4"><span class="w">สัปดาห์ 3</span><div><b>เปิดรับลูกค้าใหม่</b><span>AI โทรทุกเบอร์ที่ทักแชต/แอดไลน์ภายใน 5 นาที · เริ่มด้วย NKC-Oils</span></div></div>
+          <div class="card wk a" style="--d:5"><span class="w" style="background:var(--coral)">สัปดาห์ 4</span><div><b>สรุปผล + ปรับบท</b><span>ดูผลรายสินค้า รายกลุ่ม · AI เสนอวิธีคุยที่ได้ผลจากสายจริง ให้ทีมกดอนุมัติ</span></div></div>
+        </div>
+        <div class="side">
+          <div class="card a" style="--d:4"><h4><span class="tag c">KPI</span>ตัวเลขที่วัดตลอด pilot</h4>
+            <div class="kp"><span>อัตรารับสาย</span><span>อัตราสนใจต่อสาย</span><span>ยอดสั่งซื้อจากสาย</span><span>% ซื้อซ้ำตรงรอบ</span><span>% อัปเกรดเป็นชุดคู่</span><span>ยอดต่อบิลเฉลี่ย</span></div></div>
+          <div class="card a" style="--d:5"><h4><span class="tag g">ร้านเตรียม</span>สิ่งที่ต้องใช้</h4>
+            <div class="kp need"><span>รายชื่อ + ประวัติซื้อ</span><span>ความยินยอมติดต่อ</span><span>ข้อความที่ อย. อนุญาต</span><span>ลิงก์สั่งซื้อ / โค้ดโปร</span><span>LINE OA ของร้าน</span><span>ผู้รับเรื่องส่งต่อ</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span class="src">ติดต่อ Skysealabs · skysealabs.com · LINE lin.ee/5QRJ0m9 · 02-573-6216</span><span class="pg"></span></div>
+</section>
+
+</div>
+<div class="progress" id="progress"></div>
+<div class="hint" id="hint">← → หรือแตะซ้าย/ขวาเพื่อเปลี่ยนหน้า</div>
+<script>
+(function(){
+  const I={
+    msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    userplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+    users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    form:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
+    clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    stop:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+    shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+    ear:'<path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>',
+    leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+    drop:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+    gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+    hand:'<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>'
+  };
+  document.querySelectorAll('[data-i]').forEach(e=>{
+    e.outerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">'+(I[e.dataset.i]||'')+'</svg>';
+  });
+  const deck=document.getElementById('deck');
+  const slides=[...deck.querySelectorAll('.slide')];
+  const progress=document.getElementById('progress');
+  slides.forEach((s,i)=>{const p=s.querySelector('.pg');if(p)p.textContent=(i+1)+' / '+slides.length});
+  let cur=-1;
+  function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);deck.style.transform='translate(-50%,-50%) scale('+s+')'}
+  function go(n){
+    n=Math.max(0,Math.min(slides.length-1,n));if(n===cur)return;
+    if(cur>=0)slides[cur].classList.remove('active');
+    cur=n;slides[cur].classList.add('active');
+    progress.style.width=((cur+1)/slides.length*100)+'%';
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+  addEventListener('resize',fit);
+  addEventListener('keydown',e=>{
+    const k=e.key;
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(cur+1)}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+    else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
+  });
+  addEventListener('click',e=>{e.clientX<innerWidth*0.3?go(cur-1):go(cur+1)});
+  let tx=null;
+  addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50){dx<0?go(cur+1):go(cur-1)}});
+  addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1),10);if(!isNaN(h))go(h-1)});
+  fit();
+  const h=parseInt(location.hash.slice(1),10);
+  go(isNaN(h)?0:h-1);
+  setTimeout(()=>{document.getElementById('hint').style.opacity='0'},4200);
+})();
+</script>
+</body>
+</html>
