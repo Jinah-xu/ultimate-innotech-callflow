@@ -508,6 +508,132 @@ h2 em{font-style:normal;color:var(--g)}
 .kp{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.kp span{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
 .m2r{display:flex;gap:22px;justify-content:center;margin-top:10px;font-size:13.5px;color:var(--body)}
 .m2r span{display:flex;align-items:center;gap:6px}.m2r svg{width:16px;height:16px;stroke:var(--coral);fill:none;stroke-width:2.2;display:block}
+/* === theme by Gemini (reviewed) === */
+/* 1. Ambient Backgrounds & Stacking */
+.slide > .pad, .slide > .foot, .slide > .cov { z-index: 1; }
+.slide:not(.dark)::before, .slide:not(.dark)::after {
+  content: ""; position: absolute; border-radius: 50%; filter: blur(70px);
+  z-index: 0; opacity: 0.5; pointer-events: none;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+.slide:not(.dark)::before {
+  width: 560px; height: 560px; background: radial-gradient(circle, rgba(16,185,129,0.22), transparent 70%);
+  top: -100px; left: -100px;
+}
+.slide:not(.dark)::after {
+  width: 400px; height: 400px; background: radial-gradient(circle, rgba(2,132,199,0.14), transparent 70%);
+  bottom: -100px; right: -50px; animation-delay: -6s;
+}
+@keyframes drift { to { transform: translate(80px, 60px) scale(1.1); } }
+
+/* Cover Slide Enhancements */
+.slide.dark::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at 20% 80%, rgba(16,185,129,0.15), transparent 50%);
+}
+.slide.dark .j {
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.9), 0 0 35px rgba(16,185,129,0.25) !important;
+}
+
+/* 2. Glassy Cards & Hover Lifts */
+.mc, .mx, .crb, .crl, .cc, .wc, .m2c > div, .lb p, .ntx, .sr, .prs span {
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 28px -14px rgba(4, 120, 87, 0.22), 0 2px 6px -3px rgba(15,23,42,.08), inset 0 0 0 1px rgba(16,185,129,.12) !important;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+}
+.mc:hover, .mx:hover, .crb:hover, .crl:hover, .cc:hover, .wc:hover, .m2c > div:hover, .lb p:hover, .prs span:hover, .sr:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+  z-index: 2;
+}
+
+/* Card Top Colored Accents */
+.cc, .wc, .crl, .crb { position: relative; overflow: hidden; }
+.cc::after, .wc::after, .crl::after, .crb::after {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--g);
+}
+.cc:nth-child(2)::after { background: var(--amber); }
+.cc:nth-child(3)::after { background: var(--coral); }
+.wc:nth-child(1)::after { background: var(--muted); }
+.wc:nth-child(2)::after { background: var(--g); }
+.wc:nth-child(3)::after { background: var(--sky); }
+.wc:nth-child(4)::after { background: var(--coral); }
+.wc:nth-child(5)::after { background: var(--amber); }
+.crb:nth-child(1)::after { background: var(--sky); }
+.crb:nth-child(2)::after { background: var(--g); }
+
+/* 3. Typography Accents (Animated Underline & Shimmer) */
+h1 em, h2 em { position: relative; display: inline-block; }
+h1 em::before, h2 em::before {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%;
+  background: linear-gradient(90deg, currentColor, transparent);
+  border-radius: 2px; transform-origin: left; transform: scaleX(0); opacity: 0.5;
+}
+.slide.active h1 em::before, .slide.active h2 em::before {
+  animation: drawLine 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(var(--d, 0) * 110ms + 600ms);
+}
+@keyframes drawLine { to { transform: scaleX(1); } }
+
+.gc.hot { position: relative; overflow: hidden; }
+.gc.hot::before {
+  content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+  transform: skewX(-25deg); pointer-events: none; z-index: 1;
+}
+.slide.active .gc.hot::before {
+  animation: shimmer 2.5s infinite; animation-delay: calc(var(--d, 0) * 110ms + 1s);
+}
+@keyframes shimmer { 0% { left: -100%; } 20%, 100% { left: 200%; } }
+
+/* 4. Timeline Polish (Pulsing Rings & Flowing Dashes) */
+.gh.c b, .gh.go b, .tn.c b, .tn.go b { position: relative; }
+.gh.c b::after, .gh.go b::after, .tn.c b::after, .tn.go b::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid currentColor; opacity: 0; z-index: -1; pointer-events: none;
+}
+.gh.go b::after, .tn.go b::after { border-color: var(--g); }
+.gh.c b::after, .tn.c b::after { border-color: var(--coral); }
+.slide.active .gh.c b::after, .slide.active .gh.go b::after, 
+.slide.active .tn.c b::after, .slide.active .tn.go b::after {
+  animation: pulseRing 2s infinite cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes pulseRing { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(1.6); opacity: 0; } }
+
+.tline {
+  -webkit-mask-image: repeating-linear-gradient(90deg, black 0, black 6px, transparent 6px, transparent 12px);
+  -webkit-mask-size: 200% 100%;
+}
+.slide.active .tline { animation: marchMask 1.2s linear infinite; }
+@keyframes marchMask { to { -webkit-mask-position: -24px 0; } }
+
+/* 5. Interactive Details (Rows, Chips, Icons) */
+.chp { box-shadow: 0 1px 3px rgba(15,23,42,.10), inset 0 1px 0 rgba(255,255,255,.7); transition: all 0.2s; }
+.chp:hover { transform: translateY(-1.5px); box-shadow: 0 4px 8px -2px currentColor; }
+
+.tr2, .lr, .tk9 .r { transition: transform 0.2s, background 0.2s, box-shadow 0.2s; border-radius: 6px; }
+.tr2:hover, .lr:hover { 
+  transform: scale(1.01); z-index: 2; position: relative;
+  background: rgba(255,255,255,0.7); box-shadow: 0 0 0 8px rgba(255,255,255,0.7); 
+}
+.tk9 .r:hover {
+  transform: scale(1.01); z-index: 2; position: relative;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 8px 20px -10px rgba(0,0,0,0.1), 0 0 0 4px rgba(255,255,255,0.9);
+}
+
+.ic { transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.mc:hover .ic, .wc:hover .ic, .m2c > div:hover .ic { transform: scale(1.15) rotate(5deg); }
+
+/* Progress Bar Polish */
+.progress { box-shadow: 0 0 12px 2px rgba(16,185,129,0.5); }
+
+/* Respect prefers-reduced-motion: stop decorative loops only */
+@media (prefers-reduced-motion: reduce) {
+  .slide::before, .slide::after, .gc.hot::before, .price::before, .tline, .gh b::after, .tn b::after { animation: none !important; }
+}
+
 </style>
 </head>
 <body>
