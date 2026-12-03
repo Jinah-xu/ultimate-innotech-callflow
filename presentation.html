@@ -422,9 +422,9 @@ h2 em{font-style:normal;color:var(--g)}
 .hint{position:fixed;right:16px;bottom:12px;font-size:12px;color:rgba(255,255,255,.55);transition:opacity .6s;z-index:9}
 /* criteria pages */
 .rulesx{gap:18px!important;font-size:14px!important}.rulesx i.a{background:var(--amber)}
-.ch{font-style:normal;display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;margin:0 4px 0 0;white-space:nowrap;line-height:1.5}
-.ch.g{background:#D1FAE5;color:#065F46}.ch.a{background:#FEF3C7;color:#92400E}.ch.r{background:#FFE4E6;color:#9F1239}
-.ch.b{background:#DBEAFE;color:#1E40AF}.ch.p{background:#EDE9FE;color:#5B21B6}.ch.n{background:#E2E8F0;color:#334155}
+.chp{font-style:normal;display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;margin:0 4px 0 0;white-space:nowrap;line-height:1.5}
+.chp.g{background:#D1FAE5;color:#065F46}.chp.a{background:#FEF3C7;color:#92400E}.chp.r{background:#FFE4E6;color:#9F1239}
+.chp.b{background:#DBEAFE;color:#1E40AF}.chp.p{background:#EDE9FE;color:#5B21B6}.chp.n{background:#E2E8F0;color:#334155}
 .cr2{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:1180px;margin:14px auto 0}
 .crb{background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 8px 20px -16px rgba(15,23,42,.5);font-size:13.5px;line-height:1.7;color:var(--body)}
 .crb>b{display:block;font-size:16px;color:var(--ink)}.crb>b small{font-weight:400;color:var(--muted);font-size:13px}
@@ -432,7 +432,7 @@ h2 em{font-style:normal;color:var(--g)}
 .cap{font-size:15.5px;font-weight:700;color:var(--ink);margin-bottom:8px}.cap small{font-weight:400;color:var(--muted);font-size:12.5px;margin-left:6px}
 .crl{background:#fff;border-radius:14px;padding:12px 16px}
 .crl p{font-size:13.5px;line-height:1.55;color:var(--body);padding:7px 0;border-top:1px dashed #E2E8F0}
-.crl p .ch{margin-right:6px}.crl p.mut{color:var(--muted);font-size:12.5px}
+.crl p .chp{margin-right:6px}.crl p.mut{color:var(--muted);font-size:12.5px}
 .crs{position:relative;display:flex;flex-direction:column}
 .sr,.sh{display:grid;grid-template-columns:30px 1fr 118px 128px;gap:10px;align-items:center}
 .sh{order:-1;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
@@ -471,7 +471,7 @@ h2 em{font-style:normal;color:var(--g)}
 .lh{font-size:13.5px;font-weight:600;color:var(--muted);padding-bottom:6px;border-bottom:2px solid var(--line)}
 .lr{padding:11px 0;border-bottom:1px dashed #E2E8F0;font-size:15px;color:var(--body);line-height:1.45}
 .lr small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}.lr b{color:var(--ink)}.lr b.red{color:var(--coral)}
-.lr .ch{font-size:14px}
+.lr .chp{font-size:14px}
 .lb{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;width:1150px;margin:16px auto 0}
 .lb p{background:#fff;border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.5;color:var(--body);border-left:4px solid #4F46E5}
 .lb p b{display:block;font-size:15px;color:var(--ink)}
@@ -610,24 +610,24 @@ h2 em{font-style:normal;color:var(--g)}
     <div class="k a" style="--d:0">เกณฑ์สถานะสาย ① · ระบบตัดสินผลของแต่ละสายยังไง</div>
     <h2 class="a" style="--d:1;font-size:31px">ลูกค้าไม่พูด = ดูผลจากชุมสาย · ลูกค้าพูด = <em>AI ไล่ 5 ขั้น</em></h2>
     <div class="cr2 a" style="--d:2">
-      <div class="crb"><b>ผลการคุย <small>(ป้ายใหญ่ ต่อลูกค้า)</small></b><span>ผลของ<b>สายล่าสุดที่ได้คุยเนื้อหา</b> · ว่าง = ยังไม่เคยมีคนรับ · แอดมินกดแก้เองได้ 3 ค่า: <i class="ch g">สนใจ</i><i class="ch a">ไม่สะดวกคุย</i><i class="ch r">ไม่สนใจ</i></span></div>
-      <div class="crb"><b>สถานะสาย <small>(ผลของสายล่าสุด)</small></b><span>ผลของ<b>สายล่าสุดเพียงสายเดียว</b>: <i class="ch p">ไม่รับสาย</i><i class="ch n">ปิดเครื่อง</i><i class="ch g">สนใจ</i><i class="ch b">ต้องการข้อมูล</i><i class="ch a">ไม่สะดวกคุย</i><i class="ch r">ไม่สนใจ</i></span></div>
+      <div class="crb"><b>ผลการคุย <small>(ป้ายใหญ่ ต่อลูกค้า)</small></b><span>ผลของ<b>สายล่าสุดที่ได้คุยเนื้อหา</b> · ว่าง = ยังไม่เคยมีคนรับ · แอดมินกดแก้เองได้ 3 ค่า: <i class="chp g">สนใจ</i><i class="chp a">ไม่สะดวกคุย</i><i class="chp r">ไม่สนใจ</i></span></div>
+      <div class="crb"><b>สถานะสาย <small>(ผลของสายล่าสุด)</small></b><span>ผลของ<b>สายล่าสุดเพียงสายเดียว</b>: <i class="chp p">ไม่รับสาย</i><i class="chp n">ปิดเครื่อง</i><i class="chp g">สนใจ</i><i class="chp b">ต้องการข้อมูล</i><i class="chp a">ไม่สะดวกคุย</i><i class="chp r">ไม่สนใจ</i></span></div>
     </div>
     <div class="cr0">
       <div class="crl a" style="--d:3">
         <div class="cap">ขั้น 0 · ลูกค้าไม่ได้พูดเลย <small>ไม่ใช้ AI</small></div>
-        <p><i class="ch n">ปิดเครื่อง</i>"ไม่สามารถติดต่อได้ในขณะนี้" · "ปิดเครื่อง / อยู่นอกพื้นที่" · SIP 480 / 408</p>
-        <p><i class="ch p">ไม่รับสาย</i>ไม่มีคนรับ · สายไม่ว่าง · กดตัดสาย · ตู้ฝากข้อความ · รับแล้ววางก่อน AI พูด</p>
-        <p><i class="ch a">ไม่สะดวกคุย</i>รับสาย AI ทักแล้ว แต่<b>เงียบจนสายหลุด</b> (เดิม = ไม่สนใจ)</p>
+        <p><i class="chp n">ปิดเครื่อง</i>"ไม่สามารถติดต่อได้ในขณะนี้" · "ปิดเครื่อง / อยู่นอกพื้นที่" · SIP 480 / 408</p>
+        <p><i class="chp p">ไม่รับสาย</i>ไม่มีคนรับ · สายไม่ว่าง · กดตัดสาย · ตู้ฝากข้อความ · รับแล้ววางก่อน AI พูด</p>
+        <p><i class="chp a">ไม่สะดวกคุย</i>รับสาย AI ทักแล้ว แต่<b>เงียบจนสายหลุด</b> (เดิม = ไม่สนใจ)</p>
         <p class="mut"><b>เบอร์ผิด</b> (ไม่มีในระบบ / "โทรผิด") → ระบบลบลูกค้า ยกเว้นคนที่มีแชตหรือได้นัดแล้ว · สายที่ระบบเราโทรออกไม่ได้เอง <b>ไม่นับ</b></p>
       </div>
       <div class="crs a" style="--d:4">
         <div class="cap">ขั้น 1–5 · ลูกค้าได้พูด <small>ใช้เฉพาะคำที่ลูกค้าพูดเอง · ขั้นไหนเข้าก่อน = ผลของสายนั้น</small></div>
-        <div class="sr"><em>1</em><span>ทั้งสายเป็นเสียงอัตโนมัติ (ตู้ฝากข้อความ · กด 1 กด 2 · ประกาศเวลาทำการ)<small>หลังเมนูมีคนจริงมารับแล้วพูด → ไปขั้นถัดไป</small></span><i class="ch p">ไม่รับสาย</i><u>คงเดิม</u></div>
-        <div class="sr"><em>2</em><span>ตกลงซื้อ · ขอนัด · ยืนยันวันเวลา · ขอใบเสนอราคาเพื่อสั่ง · ให้เจ้าหน้าที่ติดต่อเพื่อเริ่มใช้<small>แม้เคยบ่นเรื่องราคาหรือเวลา</small></span><i class="ch g">สนใจ</i><i class="ch g">สนใจ</i></div>
-        <div class="sr"><em>3</em><span>ลูกค้า<b>ขอเอง</b>ให้ส่งข้อมูล · ให้ช่องทาง · ขอดูเดโม<small>ต้องชี้ได้ว่าลูกค้าพูดประโยคไหน</small></span><i class="ch b">ต้องการข้อมูล</i><i class="ch g">สนใจ</i></div>
-        <div class="sr"><em>4</em><span><b>ปฏิเสธชัด</b> ด้วยคำในรายการเท่านั้น: ไม่สนใจ / ไม่เอา · มีอยู่แล้ว / ใช้เจ้าอื่น · ยังไม่รีบ · แพง / ไม่มีงบ · ยังไม่มีแพลน · ห้ามโทร / ด่า · ปิดร้าน<small>ไม่ตรงรายการ = ห้ามเป็นไม่สนใจ</small></span><i class="ch r">ไม่สนใจ</i><i class="ch r">ไม่สนใจ</i></div>
-        <div class="sr"><em>5</em><span><b>ที่เหลือทั้งหมด</b>: ไม่ว่าง · ให้โทรใหม่ · ยังไม่ถึงเวลา · ปฏิเสธสุภาพ · ถามแล้ววาง · "ฮัลโหล" แล้ววาง · เงียบ</span><i class="ch a">ไม่สะดวกคุย</i><u>ไม่สะดวกคุย<small>เคยสนใจ = คงสนใจ</small></u></div>
+        <div class="sr"><em>1</em><span>ทั้งสายเป็นเสียงอัตโนมัติ (ตู้ฝากข้อความ · กด 1 กด 2 · ประกาศเวลาทำการ)<small>หลังเมนูมีคนจริงมารับแล้วพูด → ไปขั้นถัดไป</small></span><i class="chp p">ไม่รับสาย</i><u>คงเดิม</u></div>
+        <div class="sr"><em>2</em><span>ตกลงซื้อ · ขอนัด · ยืนยันวันเวลา · ขอใบเสนอราคาเพื่อสั่ง · ให้เจ้าหน้าที่ติดต่อเพื่อเริ่มใช้<small>แม้เคยบ่นเรื่องราคาหรือเวลา</small></span><i class="chp g">สนใจ</i><i class="chp g">สนใจ</i></div>
+        <div class="sr"><em>3</em><span>ลูกค้า<b>ขอเอง</b>ให้ส่งข้อมูล · ให้ช่องทาง · ขอดูเดโม<small>ต้องชี้ได้ว่าลูกค้าพูดประโยคไหน</small></span><i class="chp b">ต้องการข้อมูล</i><i class="chp g">สนใจ</i></div>
+        <div class="sr"><em>4</em><span><b>ปฏิเสธชัด</b> ด้วยคำในรายการเท่านั้น: ไม่สนใจ / ไม่เอา · มีอยู่แล้ว / ใช้เจ้าอื่น · ยังไม่รีบ · แพง / ไม่มีงบ · ยังไม่มีแพลน · ห้ามโทร / ด่า · ปิดร้าน<small>ไม่ตรงรายการ = ห้ามเป็นไม่สนใจ</small></span><i class="chp r">ไม่สนใจ</i><i class="chp r">ไม่สนใจ</i></div>
+        <div class="sr"><em>5</em><span><b>ที่เหลือทั้งหมด</b>: ไม่ว่าง · ให้โทรใหม่ · ยังไม่ถึงเวลา · ปฏิเสธสุภาพ · ถามแล้ววาง · "ฮัลโหล" แล้ววาง · เงียบ</span><i class="chp a">ไม่สะดวกคุย</i><u>ไม่สะดวกคุย<small>เคยสนใจ = คงสนใจ</small></u></div>
         <div class="sh"><span></span><span></span><span>สถานะสาย</span><span>ผลการคุย</span></div>
       </div>
     </div>
@@ -735,10 +735,10 @@ h2 em{font-style:normal;color:var(--g)}
     <h2 class="a" style="--d:1;font-size:31px">ผลสาย → <em>สถานะ Lead</em> ปรับเองอัตโนมัติ</h2>
     <div class="ld a" style="--d:2">
       <div class="lh"><span>ผลสาย</span><span>Lead เป็น</span><span>ไม่เปลี่ยน ถ้า Lead เป็นอยู่แล้ว</span></div>
-      <div class="lr"><span><i class="ch g">สนใจ</i></span><span>AI อ่านสายต่อ → <b>ได้นัด / เป็นลูกค้าแล้ว / ติดตาม</b></span><span>ตามขั้นที่ไปถึงแล้ว</span></div>
-      <div class="lr"><span><i class="ch b">ขอข้อมูล</i><i class="ch a">ไม่สะดวกคุย</i><small>รวมปฏิเสธสุภาพ / ฮัลโหลแล้ววาง</small></span><span><b>ติดตาม</b></span><span>ได้นัด · Verify แล้ว · สร้างร้านแล้ว · เป็นลูกค้าแล้ว</span></div>
-      <div class="lr"><span><i class="ch r">ไม่สนใจ</i><small>ปฏิเสธชัดเท่านั้น</small></span><span><b class="red">ไม่สนใจโดย AI</b><small>ปิดเคส บล็อกโทร / ส่งข้อความอัตโนมัติ</small></span><span>ไม่สนใจ (แอดมินตั้ง) · Verify แล้ว · สร้างร้านแล้ว · เป็นลูกค้าแล้ว</span></div>
-      <div class="lr"><span><i class="ch p">ไม่รับสาย</i><i class="ch n">ปิดเครื่อง</i><small>ลูกค้าเงียบทั้งสาย</small></span><span><b>ไม่เปลี่ยน</b></span><span></span></div>
+      <div class="lr"><span><i class="chp g">สนใจ</i></span><span>AI อ่านสายต่อ → <b>ได้นัด / เป็นลูกค้าแล้ว / ติดตาม</b></span><span>ตามขั้นที่ไปถึงแล้ว</span></div>
+      <div class="lr"><span><i class="chp b">ขอข้อมูล</i><i class="chp a">ไม่สะดวกคุย</i><small>รวมปฏิเสธสุภาพ / ฮัลโหลแล้ววาง</small></span><span><b>ติดตาม</b></span><span>ได้นัด · Verify แล้ว · สร้างร้านแล้ว · เป็นลูกค้าแล้ว</span></div>
+      <div class="lr"><span><i class="chp r">ไม่สนใจ</i><small>ปฏิเสธชัดเท่านั้น</small></span><span><b class="red">ไม่สนใจโดย AI</b><small>ปิดเคส บล็อกโทร / ส่งข้อความอัตโนมัติ</small></span><span>ไม่สนใจ (แอดมินตั้ง) · Verify แล้ว · สร้างร้านแล้ว · เป็นลูกค้าแล้ว</span></div>
+      <div class="lr"><span><i class="chp p">ไม่รับสาย</i><i class="chp n">ปิดเครื่อง</i><small>ลูกค้าเงียบทั้งสาย</small></span><span><b>ไม่เปลี่ยน</b></span><span></span></div>
     </div>
     <div class="lb a" style="--d:3">
       <p><b>เคยไม่สนใจ = ไม่สนใจโดย AI เสมอ</b>ไม่เปิดกลับเป็นติดตาม แม้สายหลังจะไม่สะดวกคุยหรือขอข้อมูล</p>
