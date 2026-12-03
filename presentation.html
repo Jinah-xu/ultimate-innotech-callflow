@@ -408,6 +408,15 @@ h2 em{font-style:normal;color:var(--g)}
 .rulesx span{display:flex;align-items:center;gap:8px}.rulesx i{width:12px;height:12px;border-radius:50%;background:#94A3B8}
 .rulesx i.c{background:var(--coral)}.rulesx i.g{background:var(--g2)}
 
+
+.gc.span6{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;grid-column:span 7;background:#F1F5F9;color:var(--body);font-size:14px;min-height:44px!important}
+.g7 .gc{min-height:50px!important}
+.t4 .th,.t4 .tr2{grid-template-columns:330px 190px 160px 1fr}
+.t4 .tr2{padding:7px 0}
+.t4 .who{font-size:15.5px}.t4 .who small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
+.t4 .do{font-size:14.5px}
+.t-wait{background:#FEF3C7;color:#92400E}.t-info{background:#E0F2FE;color:#075985}
+
 .progress{position:fixed;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#10B981,#5EEAD4);transition:width .4s;z-index:9}
 .hint{position:fixed;right:16px;bottom:12px;font-size:12px;color:rgba(255,255,255,.55);transition:opacity .6s;z-index:9}
 </style>
@@ -489,6 +498,12 @@ h2 em{font-style:normal;color:var(--g)}
 
         <div class="gl"><span class="ic sm l"><span data-i="msg"></span></span>LINE<small>บรอดแคสต์</small></div>
         <div class="gc no"></div><div class="gc no"></div><div class="gc no"></div><div class="gc no"></div><div class="gc ln off">แนะนำ<br><b>สินค้าอื่น</b></div><div class="gc ln hot">ชุดคู่<br><b>฿2,450</b></div><div class="gc no"></div>
+
+        <div class="gl"><span class="ic sm s"><span data-i="sms"></span></span>SMS<small>ไม่มี LINE</small></div>
+        <div class="gc no"></div><div class="gc no"></div><div class="gc no"></div><div class="gc no"></div><div class="gc sm">ลิงก์<br><b>สินค้าอื่น</b></div><div class="gc sm hot">ลิงก์<br><b>ชุดคู่</b></div><div class="gc no"></div>
+
+        <div class="gl"><span class="ic sm"><span data-i="fb"></span></span>FB · IG<br>TikTok</div>
+        <div class="gc span6">AI ตอบแชตทุกวันเมื่อลูกค้าทักมา แล้ว tag จากแชต · <b>ส่งโปรหาลูกค้าก่อนไม่ได้</b> (กฎ Meta / TikTok) → ใช้โทร · LINE · SMS ตามตารางด้านบนแทน</div>
       </div>
       <div class="r30 a" style="--d:4">
         <div class="rl1">รอบ 30 วัน<small>PHYTO5 · MuniPlus</small><em>ครึ่งแรกเหมือนรอบ 15 วัน<br>ครึ่งหลังทำซ้ำอีกรอบ</em></div>
@@ -510,22 +525,22 @@ h2 em{font-style:normal;color:var(--g)}
 
 <!-- 4 tag by answer -->
 <section class="slide">
-  <div class="pad" style="inset:38px 56px 50px">
-    <div class="k a" style="--d:0">การ tag ลูกค้า</div>
-    <h2 class="a" style="--d:1;font-size:34px">ลูกค้าตอบแบบนี้ <em>tag แบบนี้</em> แล้วระบบทำต่อเอง</h2>
-    <div class="body" style="margin-top:16px">
-      <div class="tt">
-        <div class="th"><span>ลูกค้า</span><span>tag ที่ติด</span><span>ระบบทำต่อ</span></div>
-        <div class="tr2 a" style="--d:2"><div class="who"><span class="ic sm c"><span data-i="phoff"></span></span>ไม่รับสาย</div><div class="tg2"><em class="t-call">สาย: ไม่รับสาย</em><em class="t-gray">Lead ไม่เปลี่ยน</em></div><div class="do">โทรซ้ำได้ 3 รอบ → ลองเบอร์สำรอง → ยังไม่รับ ส่ง LINE แทน (ไม่มี LINE = SMS) · <b>รอบทานเดินต่อ ไม่เลื่อนวัน</b></div></div>
-        <div class="tr2 a" style="--d:3"><div class="who"><span class="ic sm a"><span data-i="jar"></span></span>"ได้ของแล้ว<br>แต่ยังไม่ได้ทาน"</div><div class="tg2"><em class="t-round">รอบทาน: Day 0 ค้าง</em></div><div class="do"><b>ยังนับ Day 0</b> ไม่ส่งข้อความรอบทาน · วันถัดไปโทรถามใหม่ (ยังเป็น Day 0) + LINE ปุ่ม "เริ่มทานแล้ว" · บอกว่ากินแล้วหรือกดปุ่มเมื่อไร = Day 1</div></div>
-        <div class="tr2 a" style="--d:4"><div class="who"><span class="ic sm a"><span data-i="pause"></span></span>"ยังไม่มีแผน<br>จะซื้อต่อ"</div><div class="tg2"><em class="t-call">สาย: ยังไม่มีแพลน</em><em class="t-lead">Lead: ติดตาม</em></div><div class="do">หยุดเสนอขายรอบนี้ แต่ยังส่ง LINE ดูแลการทาน · ของหมดแล้ว 7 วัน ถามอีกครั้งเดียว · ยังไม่เอา = ได้แค่บรอดแคสต์</div></div>
-        <div class="tr2 a" style="--d:5"><div class="who"><span class="ic sm s"><span data-i="clock"></span></span>"ไม่สะดวก<br>โทรมาใหม่"</div><div class="tg2"><em class="t-call">สาย: ขอโทรกลับ</em><em class="t-lead">Lead: ติดตาม</em></div><div class="do">โทรกลับตามเวลาที่ลูกค้าบอก (ในเวลา 9:00–19:00)</div></div>
-        <div class="tr2 a" style="--d:6"><div class="who"><span class="ic sm c"><span data-i="stop"></span></span>"ไม่สนใจ"<br>/ กด 9</div><div class="tg2"><em class="t-stop">Lead: ไม่สนใจโดย AI</em></div><div class="do"><b>หยุดติดต่ออัตโนมัติทุกช่องทางทันที</b> ทั้งโทร LINE SMS บรอดแคสต์</div></div>
-        <div class="tr2 a" style="--d:7"><div class="who"><span class="ic sm"><span data-i="bag"></span></span>"เอาต่อ"<br>/ "เอาชุดคู่"</div><div class="tg2"><em class="t-win">Lead: เป็นลูกค้าแล้ว</em><em class="t-gray">+ ลูกค้าเก่า</em></div><div class="do">เปิดออเดอร์ → <b>เริ่มรอบใหม่ที่ Day 0</b> ตามสินค้าที่ซื้อ</div></div>
+  <div class="pad" style="inset:34px 52px 50px">
+    <div class="k a" style="--d:0">การ tag ลูกค้า · ใช้เกณฑ์สถานะสายของระบบ (ฉบับ 3 ธ.ค. 2026)</div>
+    <h2 class="a" style="--d:1;font-size:32px">AI ฟังทั้งสาย แล้วให้<em>สถานะสาย + สถานะ Lead</em> เอง</h2>
+    <div class="body" style="margin-top:12px">
+      <div class="tt t4">
+        <div class="th"><span>ลูกค้าพูด / ผลสาย</span><span>สถานะสาย</span><span>สถานะ Lead</span><span>ในรอบทาน ระบบทำต่อ</span></div>
+        <div class="tr2 a" style="--d:2"><div class="who"><span class="ic sm c"><span data-i="phoff"></span></span><span>ไม่รับ · ปิดเครื่อง<small>ฝากข้อความ · รับแล้ววางก่อน AI พูด</small></span></div><div class="tg2"><em class="t-gray">ไม่รับสาย</em><em class="t-gray">ปิดเครื่อง</em></div><div class="tg2"><em class="t-gray">ไม่เปลี่ยน</em></div><div class="do">โทรซ้ำขั้นเดิม 2 ครั้ง ห่าง 1 ชม. · รอบทานเดินต่อ ไม่เลื่อนวัน</div></div>
+        <div class="tr2 a" style="--d:3"><div class="who"><span class="ic sm a"><span data-i="jar"></span></span><span>"ยังไม่ได้กินเลย"</span></div><div class="tg2"><em class="t-wait">ไม่สะดวกคุย</em></div><div class="tg2"><em class="t-lead">ติดตาม</em></div><div class="do"><b>ยังเป็น D0</b> · พรุ่งนี้โทรถามใหม่ จนกว่าจะบอกว่ากินแล้ว</div></div>
+        <div class="tr2 a" style="--d:4"><div class="who"><span class="ic sm"><span data-i="bag"></span></span><span>"เอาต่อ" · "เอาชุดคู่" · โอนเงิน</span></div><div class="tg2"><em class="t-win">สนใจ</em></div><div class="tg2"><em class="t-win">เป็นลูกค้าแล้ว</em></div><div class="do">เปิดออเดอร์ → <b>เริ่มรอบใหม่ที่ D0</b> ข้ามขั้นที่เหลือ</div></div>
+        <div class="tr2 a" style="--d:5"><div class="who"><span class="ic sm s"><span data-i="msg"></span></span><span>"ส่งรายละเอียดทาง LINE มา"<small>ขอดูโปร · บอกไอดี LINE</small></span></div><div class="tg2"><em class="t-info">ต้องการข้อมูล</em></div><div class="tg2"><em class="t-lead">ติดตาม</em></div><div class="do">ส่งข้อมูลทาง LINE (ไม่มี LINE = SMS) · เดินขั้นต่อตามปกติ</div></div>
+        <div class="tr2 a" style="--d:6"><div class="who"><span class="ic sm a"><span data-i="clock"></span></span><span>ขับรถ · ไม่ว่าง · "ขอดูไปก่อน"<small>"ไม่เป็นไรค่ะ" · ฮัลโหลแล้ววาง · เงียบ</small></span></div><div class="tg2"><em class="t-wait">ไม่สะดวกคุย</em></div><div class="tg2"><em class="t-lead">ติดตาม</em></div><div class="do">เดินขั้นต่อตามปกติ · เคยสนใจมาก่อน = ป้ายใหญ่ยังเป็นสนใจ</div></div>
+        <div class="tr2 a" style="--d:7"><div class="who"><span class="ic sm c"><span data-i="stop"></span></span><span>ไม่เอา · มีแล้ว · แพง<small>ยังไม่มีแพลน · ยังไม่รีบ · ห้ามโทร · ด่า</small></span></div><div class="tg2"><em class="t-call">ไม่สนใจ</em></div><div class="tg2"><em class="t-stop">ไม่สนใจโดย AI</em></div><div class="do"><b>หยุดทุกขั้น ทุกช่องทาง</b> · เคยไม่สนใจครั้งเดียว = ไม่สนใจตลอด</div></div>
       </div>
     </div>
   </div>
-  <div class="foot"><b>Skysealabs</b><span>สถานะสาย + สถานะ Lead ใช้ชุดเดียวกับระบบ Skysealabs ตอนนี้ · รอบทานคือ tag ที่เพิ่มให้ร้านนี้</span><span class="pg"></span></div>
+  <div class="foot"><b>Skysealabs</b><span>"ไม่สนใจ" นับเฉพาะปฏิเสธชัด · ที่เหลือเป็น "ไม่สะดวกคุย" · แอดมินแก้ป้ายเองได้</span><span class="pg"></span></div>
 </section>
 
 <!-- 5 channels -->
