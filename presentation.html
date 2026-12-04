@@ -748,6 +748,63 @@ h2 em,h2 em *{text-shadow:none!important}
 .bq.out .chp{font-size:12.5px!important;padding:2px 12px!important}
 .brain{flex-direction:row!important;padding:8px 14px!important;gap:10px!important}
 .brain .ic{width:40px!important;height:40px!important}.brain .ic svg{width:20px!important;height:20px!important}
+/* ===== prompt slides ===== */
+.pm{display:grid;grid-template-columns:168px minmax(0,1fr) minmax(0,1fr);gap:10px 14px;margin-top:16px}
+.pm .phd{border-radius:14px;padding:9px 14px;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;gap:10px}
+.pm .phd small{display:block;font-weight:500;font-size:12px;opacity:.9}
+.pm .phd.ex,.pgrid .tab.ex{background:linear-gradient(135deg,#10B981,#047857)}
+.pm .phd.nw,.pgrid .tab.nw{background:linear-gradient(135deg,#38BDF8,#0369A1)}
+.pm .phd .ic{width:36px;height:36px;background:rgba(255,255,255,.22);color:#fff}.pm .phd .ic svg{width:18px;height:18px}
+.pm .rw{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:16px;line-height:1.2}
+.pm .rw small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px}
+.pm .rw .ic{width:46px;height:46px}.pm .rw .ic svg{width:22px;height:22px}
+.pm .pmc{background:#fff;border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.5;box-shadow:0 10px 24px -16px rgba(15,23,42,.3)}
+.pm .pmc b{color:var(--ink)}
+.pm .pmc .ds{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.dy{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;border-radius:20px;padding:1px 9px 1px 2px;background:#F1F5F9;color:var(--ink);white-space:nowrap}
+.dy i{font-style:normal;font-family:var(--num);font-weight:700;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:2px solid #10B981;color:#047857;background:#fff;font-size:10.5px}
+.dy.z i{border-color:#CBD5E1;color:#64748B}.dy.o i{background:#047857;border-color:#047857;color:#fff}.dy.rd i{background:#E11D48;border-color:#E11D48;color:#fff}.dy.e i{border-color:#94A3B8;color:#475569}.dy.n i{border-color:#0284C7;color:#0369A1}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;flex:1;min-height:0;margin-top:12px}
+.pc{display:flex;flex-direction:column;min-height:0}
+.pgrid .tab{align-self:flex-start;color:#fff;font-weight:700;font-size:14px;border-radius:12px 12px 0 0;padding:6px 16px 5px}
+.pgrid .tab small{font-weight:500;opacity:.9;font-size:12px;margin-left:6px}
+.ped{flex:1;min-height:0;background:linear-gradient(160deg,#0B1F1A,#04140E);border-radius:0 16px 16px 16px;padding:10px 16px 12px;color:#CBD5E1;font-size:12.6px;line-height:1.48;box-shadow:0 22px 44px -26px rgba(4,20,14,.85);overflow:hidden}
+.pc.nw .ped{background:linear-gradient(160deg,#0B1A26,#051019)}
+.ped h4{font-size:11.5px;font-weight:600;color:#6EE7B7;margin-top:6px;font-family:var(--num);letter-spacing:.04em}
+.ped h4:first-child{margin-top:0}
+.pc.nw .ped h4{color:#7DD3FC}
+.ped q{color:#FDE68A;quotes:none}
+.ped b{color:#F8FAFC;font-weight:600}
+.ped .no{color:#FDA4AF}
+.ped .l{display:grid;grid-template-columns:42px minmax(0,1fr);gap:6px;align-items:start;margin-top:2px}
+.ped .l .dy{padding:0;background:none;justify-self:start}
+.ped .l .dy i{background:#0B1F1A}
+.ped .l .dy.o i{background:#10B981;border-color:#10B981;color:#04140E}.ped .l .dy.rd i{background:#E11D48;border-color:#E11D48;color:#fff}
+.ped .l .dy.z i{border-color:#64748B;color:#CBD5E1}.ped .l .dy.e i{border-color:#94A3B8;color:#E2E8F0}
+.ped .l .nn{font-family:var(--num);font-weight:700;color:#7DD3FC;width:20px;height:20px;border-radius:50%;border:2px solid #38BDF8;display:grid;place-items:center;font-size:10.5px}
+.ped .cur{display:inline-block;width:7px;height:13px;background:#6EE7B7;vertical-align:-2px;margin-left:3px}
+.slide.active .ped .cur{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.prl{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;font-size:12.3px}
+.prl span{background:#fff;border-radius:20px;padding:3px 11px;box-shadow:0 6px 14px -10px rgba(15,23,42,.4);color:var(--body)}
+.prl span.x{background:#FFF1F2;color:#BE123C;font-weight:600}
+@media (prefers-reduced-motion: reduce){.ped .cur{animation:none!important}}
+
+/* size-up */
+.pm{flex:1;align-content:center;gap:14px 16px;margin-top:10px}
+.pm .phd{font-size:18px;padding:11px 16px}.pm .phd small{font-size:13px}
+.pm .rw{font-size:18px}.pm .rw small{font-size:12.5px}
+.pm .rw .ic{width:54px;height:54px}.pm .rw .ic svg{width:26px;height:26px}
+.pm .pmc{font-size:15.5px;padding:14px 18px;line-height:1.5}
+.pm .pmc .ds{gap:6px;margin-top:10px}
+.pm .dy{font-size:13.5px;padding:2px 11px 2px 3px}.pm .dy i{width:24px;height:24px;font-size:12px}
+.ped{font-size:14.6px;line-height:1.6;padding:14px 20px}
+.ped h4{font-size:13px;margin-top:10px}
+.ped .l{grid-template-columns:34px minmax(0,1fr);margin-top:4px}
+.ped .l .dy i,.ped .l .nn{width:25px;height:25px;font-size:12px}
+.pgrid .tab{font-size:16px;padding:7px 18px 6px}.pgrid .tab small{font-size:13px}
+.prl{font-size:13px}
+
 </style>
 </head>
 <body>
@@ -867,6 +924,142 @@ h2 em,h2 em *{text-shadow:none!important}
     </div>
   </div>
   <div class="foot"><b>Skysealabs</b><span>นับวันจากวันที่ลูกค้าบอกว่ากินแล้ว · U-QMAC 14 วัน: ขั้น 12 → 11, 15 → 14</span><span class="pg"></span></div>
+</section>
+
+<!-- P0 prompt matrix -->
+<section class="slide">
+  <div class="pad" style="inset:30px 48px 50px">
+    <div class="k a" style="--d:0">คำสั่งของ AI (Prompt) · แยกลูกค้าเก่า / ใหม่ · ทุกช่องทางเดินตาม Journey วันเดียวกับหน้า 3</div>
+    <h2 class="a" style="--d:1;font-size:32px">AI 3 ช่องทาง × ลูกค้า 2 กลุ่ม = <em>6 ชุดคำสั่ง</em></h2>
+    <div class="pm">
+      <div></div>
+      <div class="phd ex a" style="--d:2"><span class="ic"><span data-i="user"></span></span><span>Existing · ลูกค้าเก่า<small>ซื้อแล้ว · ระบบรู้ว่าอยู่วันที่เท่าไรของการทาน</small></span></div>
+      <div class="phd nw a" style="--d:2"><span class="ic"><span data-i="userplus"></span></span><span>New · ลูกค้าใหม่<small>ยังไม่เคยซื้อ · ทักมา / โทรมาถาม</small></span></div>
+
+      <div class="rw a" style="--d:3"><span class="ic l"><span data-i="bot"></span></span><span>AI Chatbot<small>LINE · FB · IG · TikTok</small></span></div>
+      <div class="pmc a" style="--d:3">ลูกค้าทักมา → <b>ตอบตามวันที่ทานอยู่</b> แล้ว tag ตามแชต
+        <div class="ds"><span class="dy z"><i>0</i>"กินแล้ว" → Day 1</span><span class="dy"><i>1</i>วิธีทาน</span><span class="dy"><i>3</i>สงสัย → ตอบ·ส่งทีม</span><span class="dy"><i>7</i>สินค้าอื่น</span><span class="dy rd"><i>12</i>ชุดคู่</span><span class="dy e"><i>15</i>ลิงก์สั่งต่อ</span></div></div>
+      <div class="pmc a" style="--d:3">ตอบราคา/วิธีทานทันที 24 ชม. → <b>ขอเบอร์</b> → ส่งต่อให้ AI โทร
+        <div class="ds"><span class="dy n"><i>1</i>ถามปัญหา</span><span class="dy n"><i>2</i>เสนอตัวลอง ฿530 / ฿830</span><span class="dy n"><i>3</i>ขอเบอร์ → โทรใน 5 นาที</span></div></div>
+
+      <div class="rw a" style="--d:4"><span class="ic s"><span data-i="phin"></span></span><span>Inbound<small>ลูกค้าโทรเข้าเบอร์ร้าน</small></span></div>
+      <div class="pmc a" style="--d:4">รู้จากเบอร์ว่าเป็นใคร ซื้ออะไร → <b>คุยตามวันที่ทานอยู่</b>
+        <div class="ds"><span class="dy z"><i>0</i>เริ่มทานหรือยัง</span><span class="dy"><i>1</i>–<i>7</i>วิธีทาน · อาการ</span><span class="dy rd"><i>12</i>รับต่อ + ชุดคู่</span><span class="dy e"><i>15</i>สั่งต่อ</span></div></div>
+      <div class="pmc a" style="--d:4">เบอร์ใหม่ → <b>ถามว่าสนใจตัวไหน</b> แนะนำ แล้วรับออเดอร์
+        <div class="ds"><span class="dy n"><i>1</i>ถามปัญหา</span><span class="dy n"><i>2</i>แนะนำ 1 ตัว</span><span class="dy n"><i>3</i>รับออเดอร์ / ส่งลิงก์ LINE</span></div></div>
+
+      <div class="rw a" style="--d:5"><span class="ic c"><span data-i="phout"></span></span><span>Outbound<small>AI โทรออกหาลูกค้า</small></span></div>
+      <div class="pmc a" style="--d:5"><b>โทรตั้งแต่ Day 0</b> ถามว่าเริ่มทานหรือยัง แล้วโทรตามวัน
+        <div class="ds"><span class="dy z"><i>0</i>กินหรือยัง</span><span class="dy"><i>2</i>สะดวกไหม</span><span class="dy"><i>3</i>สงสัยไหม</span><span class="dy"><i>7</i>ครบสัปดาห์</span><span class="dy rd"><i>12</i>รับต่อ + ชุดคู่</span><span class="dy e"><i>15</i>สั่งต่อ</span></div></div>
+      <div class="pmc a" style="--d:5">ทักแล้วเงียบ / ให้เบอร์ → <b>โทรใน 5 นาที</b> ต่อจากที่ถามในแชต
+        <div class="ds"><span class="dy n"><i>1</i>ต่อเรื่องเดิม</span><span class="dy n"><i>2</i>เสนอตัวลอง</span><span class="dy n"><i>3</i>ส่งลิงก์ LINE</span><span class="dy o"><i>0</i>ซื้อแล้ว → รอบลูกค้าเก่า</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span>ซื้อแล้ว = ย้ายจากชุด New ไปชุด Existing เริ่ม Day 0 · ทุกช่องทางเห็นวันเดียวกัน วันละ 1 เรื่องต่อคน</span><span class="pg"></span></div>
+</section>
+
+<!-- P3 chatbot -->
+<section class="slide">
+  <div class="pad" style="inset:28px 46px 50px">
+    <div class="k a" style="--d:0">Prompt ① · AI Chatbot · LINE · FB · IG · TikTok</div>
+    <h2 class="a" style="--d:1;font-size:30px">ทักมาวันไหน <em>AI ตอบตามวันที่ทาน</em> แล้ว tag ตามแชต</h2>
+    <div class="pgrid">
+      <div class="pc a" style="--d:2"><div class="tab ex">Existing<small>ลูกค้าเก่า · ผูกด้วยเบอร์</small></div><div class="ped">
+        <h4># ระบบบอก AI</h4><p>ชื่อ <b>{ชื่อ}</b> · สินค้า <b>{สินค้า}</b> · ตอนนี้ <b>Day {n}</b> · โทรล่าสุดคุยอะไร (ไม่ถามซ้ำ)</p>
+        <h4># ตอบตามวัน</h4>
+        <div class="l"><span class="dy z"><i>0</i></span><span>ทัก <q>"กินแล้ว"</q> → บันทึกวันเริ่ม = <b>Day 1</b> · <q>"ขอบคุณค่ะ เดี๋ยวส่งวิธีทานให้นะคะ"</q></span></div>
+        <div class="l"><span class="dy"><i>1</i></span><span>ถามวิธีทาน → ตอบตามฉลาก + เตือนเวลาทาน</span></div>
+        <div class="l"><span class="dy"><i>3</i></span><span>ถามอาการ / สงสัย → ตอบเรื่องการทาน · เกินนั้นส่งทีม</span></div>
+        <div class="l"><span class="dy"><i>7</i></span><span>ทักมา → แนะนำสินค้าอื่นที่เข้ากัน</span></div>
+        <div class="l"><span class="dy rd"><i>12</i></span><span>ทักมาใน 24 ชม. → เสนอชุดคู่ ฿2,450 + ลิงก์</span></div>
+        <div class="l"><span class="dy e"><i>15</i></span><span>ทักมาใน 24 ชม. → ลิงก์สั่งต่อ</span></div>
+        <h4># tag จากแชต</h4><p>"ส่งข้อมูลมา" = ต้องการข้อมูล · "เอาต่อ" = สนใจ → เปิดออเดอร์ เริ่มรอบใหม่ Day 0 · "ไม่เอา" = ไม่สนใจ หยุดทุกช่องทาง<span class="cur"></span></p>
+      </div></div>
+      <div class="pc nw a" style="--d:3"><div class="tab nw">New<small>ทักมาครั้งแรก · ยังไม่เคยซื้อ</small></div><div class="ped">
+        <h4># ตอบทันที 24 ชม.</h4>
+        <div class="l"><span class="nn">1</span><span>ถามราคา → ตอบราคาจริงจากรายการสินค้าของร้าน</span></div>
+        <div class="l"><span class="nn">2</span><span>ถามว่าตัวไหนดี → ถามก่อนว่าอยากดูแลเรื่องอะไร แล้วแนะนำ 1 ตัว</span></div>
+        <div class="l"><span class="nn">3</span><span>เสนอตัวลองง่าย NKC-Oils ฿530 · U-QMAC ฿830</span></div>
+        <div class="l"><span class="nn">4</span><span>สนใจ → ส่งลิงก์สั่ง TikTok Shop / รับออเดอร์ในแชต</span></div>
+        <h4># ขอเบอร์</h4><p><q>"ขอเบอร์ไว้ ให้ผู้ช่วยโทรอธิบายสั้น ๆ ได้ไหมคะ"</q> → ได้เบอร์ = ส่งต่อให้ <b>Outbound New</b> โทรใน 5 นาที</p>
+        <h4># หลังซื้อ</h4><div class="l"><span class="dy o"><i>0</i></span><span>ได้ของ → ย้ายไปชุด <b>Existing</b> เริ่ม Day 0</span></div>
+        <h4># ข้อจำกัด</h4><p>FB · IG เกิน 24 ชม. ส่งโปรไม่ได้ → รอลูกค้าทักก่อน<span class="cur"></span></p>
+      </div></div>
+    </div>
+    <div class="prl a" style="--d:4"><span class="x">ห้ามพูดว่ารักษาโรค / หายขาด</span><span>ใช้ข้อความที่แบรนด์อนุมัติ</span><span>ไม่ลดราคาเอง</span><span class="x">ท้อง · ทานยาอยู่ · มีโรคประจำตัว → ส่งทีม</span><span>ลูกค้าขอคุยกับคน → ส่งทีม</span></div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span>แชต · โทรเข้า · โทรออก ใช้ข้อมูลสินค้าและวันทานชุดเดียวกัน · คุยช่องทางไหนแล้ว อีกช่องทางรู้ต่อ</span><span class="pg"></span></div>
+</section>
+
+<!-- P2 inbound -->
+<section class="slide">
+  <div class="pad" style="inset:28px 46px 50px">
+    <div class="k a" style="--d:0">Prompt ② · Inbound · ลูกค้าโทรเข้าเบอร์ร้าน</div>
+    <h2 class="a" style="--d:1;font-size:30px">AI รับสาย <em>รู้จากเบอร์</em> ว่าเป็นลูกค้าเก่าหรือใหม่</h2>
+    <div class="pgrid">
+      <div class="pc a" style="--d:2"><div class="tab ex">Existing<small>เบอร์มีในระบบ · ซื้อแล้ว</small></div><div class="ped">
+        <h4># ระบบบอก AI ก่อนรับสาย</h4><p>ชื่อ <b>{ชื่อ}</b> · สินค้า <b>{สินค้า}</b> · ตอนนี้ <b>Day {n}</b> · สายล่าสุดคุยเรื่องอะไร</p>
+        <h4># รับสาย</h4><p><q>"ULTIMATE INNOTECH สวัสดีค่ะ คุณ{ชื่อ}ใช่ไหมคะ วันนี้ให้ช่วยเรื่องอะไรดีคะ"</q></p>
+        <h4># ตอบเรื่องที่ลูกค้าถามก่อน แล้วต่อเรื่องของวันนั้น</h4>
+        <div class="l"><span class="dy z"><i>0</i></span><span>ยังไม่มีวันเริ่มทาน → ถาม <b>เริ่มทานหรือยังคะ</b> · กินแล้ว = Day 1</span></div>
+        <div class="l"><span class="dy"><i>1</i></span><span>ถามวิธีทาน → ตอบตามฉลาก + แนะนำเวลาทาน</span></div>
+        <div class="l"><span class="dy"><i>3</i></span><span>ถามอาการ / สงสัย → ตอบเรื่องการทาน · อาการผิดปกติ → ส่งทีมโทรกลับ</span></div>
+        <div class="l"><span class="dy"><i>7</i></span><span>ครบสัปดาห์ → ถามผล + แนะนำสินค้าอื่นที่เข้ากัน</span></div>
+        <div class="l"><span class="dy rd"><i>12</i></span><span>ใกล้หมด → <b>รับต่อไหมคะ</b> + ชุดคู่ ฿2,450</span></div>
+        <div class="l"><span class="dy e"><i>15</i></span><span>หมดแล้ว → รับออเดอร์ / ส่งลิงก์สั่งต่อทาง LINE</span></div>
+        <h4># อื่น ๆ</h4><p>ติดตามพัสดุ · เปลี่ยนที่อยู่ · คืนสินค้า → รับเรื่อง ส่งทีม · คุยแล้ว = วันนั้น AI ไม่โทรออกซ้ำ<span class="cur"></span></p>
+      </div></div>
+      <div class="pc nw a" style="--d:3"><div class="tab nw">New<small>เบอร์ไม่มีในระบบ</small></div><div class="ped">
+        <h4># รับสาย</h4><p><q>"ULTIMATE INNOTECH สวัสดีค่ะ สนใจสินค้าตัวไหนอยู่คะ หรือให้ช่วยแนะนำได้นะคะ"</q></p>
+        <h4># ลำดับคุย</h4>
+        <div class="l"><span class="nn">1</span><span>ถามชื่อ + ว่าอยากดูแลเรื่องอะไร</span></div>
+        <div class="l"><span class="nn">2</span><span>แนะนำ 1 ตัวที่ตรง บอกราคาจริงจากรายการสินค้า</span></div>
+        <div class="l"><span class="nn">3</span><span>เสนอตัวลองง่าย NKC-Oils ฿530 · U-QMAC ฿830</span></div>
+        <div class="l"><span class="nn">4</span><span>สนใจ → รับชื่อ ที่อยู่ หรือส่งลิงก์สั่งทาง LINE / SMS</span></div>
+        <div class="l"><span class="nn">5</span><span>ขอคิดก่อน → ส่งข้อมูลทาง LINE แล้วเข้าชุด <b>New ของ Outbound</b> (โทรตาม)</span></div>
+        <h4># หลังซื้อ</h4><div class="l"><span class="dy o"><i>0</i></span><span>ได้ของ → ย้ายไปชุด <b>Existing</b> เริ่ม Day 0</span></div>
+        <h4># tag หลังวางสาย</h4><p>AI ฟังทั้งสายแล้วให้สถานะเอง: สนใจ · ต้องการข้อมูล · ไม่สะดวกคุย · ไม่สนใจ<span class="cur"></span></p>
+      </div></div>
+    </div>
+    <div class="prl a" style="--d:4"><span class="x">ห้ามพูดว่ารักษาโรค / หายขาด</span><span>ใช้ข้อความที่แบรนด์อนุมัติ</span><span>ไม่ลดราคาเอง</span><span class="x">ท้อง · ทานยาอยู่ · มีโรคประจำตัว → ส่งทีม</span><span>ลูกค้าขอคุยกับคน → ส่งทีม</span></div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span>ระบบหาลูกค้าจากเบอร์ที่โทรเข้า แล้วส่งชื่อ + ประวัติให้ AI ก่อนเริ่มคุย</span><span class="pg"></span></div>
+</section>
+
+<!-- P1 outbound -->
+<section class="slide">
+  <div class="pad" style="inset:28px 46px 50px">
+    <div class="k a" style="--d:0">Prompt ③ · Outbound · AI โทรออก</div>
+    <h2 class="a" style="--d:1;font-size:30px">ลูกค้าเก่า <em>โทรตามวันที่ทาน</em> · ลูกค้าใหม่ <em>โทรใน 5 นาที</em></h2>
+    <div class="pgrid">
+      <div class="pc a" style="--d:2"><div class="tab ex">Existing<small>ลูกค้าเก่า · โทรตาม Journey</small></div><div class="ped">
+        <h4># บทบาท</h4><p>คุณคือผู้ช่วยดูแลลูกค้าของ ULTIMATE INNOTECH โทรถามการทาน <b>{สินค้า}</b> พูดสั้น สุภาพ เหมือนพนักงานจริง</p>
+        <h4># เปิดสาย</h4><p><q>"สวัสดีค่ะ คุณ{ชื่อ} โทรจาก ULTIMATE INNOTECH นะคะ เรื่อง{สินค้า}ที่สั่งไปค่ะ"</q></p>
+        <h4># วันนี้ = Day {n} · คุยแค่เรื่องของวันนี้</h4>
+        <div class="l"><span class="dy z"><i>0</i></span><span>ได้ของแล้ว <b>เริ่มทานหรือยังคะ</b> · กินแล้ว = บันทึกวันเริ่ม (Day 1) · ยัง = พรุ่งนี้โทรถามใหม่</span></div>
+        <div class="l"><span class="dy"><i>2</i></span><span>ทานสะดวกไหมคะ ลืมทานบ้างไหม</span></div>
+        <div class="l"><span class="dy"><i>3</i></span><span>มีอะไรสงสัยไหมคะ · ถามอาการ → ตอบเรื่องการทาน เกินนั้นส่งทีม</span></div>
+        <div class="l"><span class="dy"><i>7</i></span><span>ครบสัปดาห์แล้ว รู้สึกยังไงบ้างคะ</span></div>
+        <div class="l"><span class="dy rd"><i>12</i></span><span>ใกล้หมดแล้ว <b>รับต่อไหมคะ</b> + เสนอชุดคู่ PHYTO5 + MuniPlus ฿2,450</span></div>
+        <div class="l"><span class="dy e"><i>15</i></span><span>ของหมดแล้ว สั่งต่อไหมคะ → <q>"เดี๋ยวส่งลิงก์ทาง LINE ให้นะคะ"</q></span></div>
+        <p style="margin-top:4px;color:#94A3B8">รอบ 30 วัน (PHYTO5 · MuniPlus): เพิ่ม D17 · D18 · D22 · D27 รับต่อ + ชุดคู่</p>
+        <h4># จบสาย</h4><p>สรุปสิ่งที่ตกลง แล้วพูดประโยคปิด · ไม่รับสาย = โทรซ้ำ 2 ครั้ง ห่าง 1 ชม.<span class="cur"></span></p>
+      </div></div>
+      <div class="pc nw a" style="--d:3"><div class="tab nw">New<small>ลูกค้าใหม่ · ทักแล้วเงียบ / ให้เบอร์</small></div><div class="ped">
+        <h4># เมื่อไรโทร</h4><p>ลูกค้าใหม่ทักแชตแล้วเงียบ หรือให้เบอร์ไว้ → <b>โทรภายใน 5 นาที</b></p>
+        <h4># เปิดสาย</h4><p><q>"สวัสดีค่ะ คุณ{ชื่อ} โทรจาก ULTIMATE INNOTECH นะคะ เห็นทักมาสอบถามเรื่อง{สิ่งที่ถามในแชต}ค่ะ"</q></p>
+        <h4># ลำดับคุย</h4>
+        <div class="l"><span class="nn">1</span><span>คุยต่อจากที่ถามในแชต <b>ไม่ถามซ้ำ</b></span></div>
+        <div class="l"><span class="nn">2</span><span>ถามว่าอยากดูแลเรื่องอะไร แล้วแนะนำ 1 ตัวที่ตรง</span></div>
+        <div class="l"><span class="nn">3</span><span>เสนอตัวลองง่ายก่อน NKC-Oils ฿530 · U-QMAC ฿830</span></div>
+        <div class="l"><span class="nn">4</span><span>สนใจ → ส่งลิงก์สั่งทาง LINE · ขอคิดก่อน → ส่งข้อมูลทาง LINE (ไม่มี LINE = SMS)</span></div>
+        <h4># หลังซื้อ</h4><div class="l"><span class="dy o"><i>0</i></span><span>ได้ของ → ย้ายไปชุด <b>Existing</b> เริ่มโทร Day 0</span></div>
+        <h4># จบสาย</h4><p>สรุปสิ่งที่ตกลง แล้วพูดประโยคปิด · ไม่ว่าง = ถามเวลาที่สะดวกแล้วโทรตามนั้น<span class="cur"></span></p>
+      </div></div>
+    </div>
+    <div class="prl a" style="--d:4"><span class="x">ห้ามพูดว่ารักษาโรค / หายขาด</span><span>ใช้ข้อความที่แบรนด์อนุมัติ</span><span>ไม่ลดราคาเอง</span><span class="x">ท้อง · ทานยาอยู่ · มีโรคประจำตัว → ส่งทีม</span><span>ไม่สนใจ → หยุดทุกช่องทาง</span><span>โทร 9:00–19:00</span></div>
+  </div>
+  <div class="foot"><b>Skysealabs</b><span>{ชื่อ} {สินค้า} {n} ระบบเติมให้เองจากข้อมูลลูกค้า · ร้านตรวจบทก่อนใช้</span><span class="pg"></span></div>
 </section>
 
 <!-- 4 tag by answer -->
@@ -1062,6 +1255,9 @@ h2 em,h2 em *{text-shadow:none!important}
 <script>
 (function(){
   const I={
+    bot:'<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>',
+    phin:'<path d="M16 2v6h6M22 2l-6 6"/>'+'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    phout:'<path d="M22 8V2h-6M16 8l6-6"/>'+'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
     msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
     phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
     user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
