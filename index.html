@@ -805,6 +805,38 @@ h2 em,h2 em *{text-shadow:none!important}
 .pgrid .tab{font-size:16px;padding:7px 18px 6px}.pgrid .tab small{font-size:13px}
 .prl{font-size:13px}
 
+/* ===== plain-language prompt slides ===== */
+.pexp{margin:8px auto 0;background:#fff;border-radius:30px;padding:6px 18px;font-size:14px;color:var(--body);box-shadow:0 8px 18px -12px rgba(15,23,42,.35);display:flex;align-items:center;gap:8px;align-self:center}
+.pexp b{color:var(--g)}
+.cvg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;flex:1;min-height:0;margin-top:10px}
+.cvc{display:flex;flex-direction:column;min-height:0}
+.cvc .tb{align-self:flex-start;color:#fff;font-weight:700;font-size:15.5px;border-radius:12px 12px 0 0;padding:6px 16px 5px;background:linear-gradient(135deg,#10B981,#047857)}
+.cvc.nw .tb{background:linear-gradient(135deg,#38BDF8,#0369A1)}
+.cvc .tb small{font-weight:500;font-size:12.5px;opacity:.92;margin-left:6px}
+.cvb{flex:1;min-height:0;background:#fff;border-radius:0 16px 16px 16px;padding:8px 14px 10px;box-shadow:0 18px 36px -22px rgba(15,23,42,.35);border-top:3px solid #10B981;overflow:hidden}
+.cvc.nw .cvb{border-top-color:#0284C7}
+.cvi{font-size:12.8px;color:var(--muted);background:#F8FAFC;border-radius:10px;padding:5px 10px;margin:2px 0 4px;line-height:1.45}
+.cvi b{color:var(--ink)}
+.cr{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;border-top:1px dashed #E2E8F0}
+.cr:first-of-type{border-top:0}
+.wd{justify-self:start;font-size:12px;font-weight:700;border-radius:10px;padding:3px 8px;text-align:center;line-height:1.25;background:#ECFDF5;color:#047857;border:1.5px solid #6EE7B7}
+.wd.z{background:#F1F5F9;color:#475569;border-color:#CBD5E1}
+.wd.rd{background:#E11D48;color:#fff;border-color:#E11D48}
+.wd.e{background:#fff;color:#475569;border-color:#94A3B8}
+.wd.n{background:#E0F2FE;color:#0369A1;border-color:#7DD3FC}
+.cx{display:flex;flex-direction:column;gap:3px;font-size:13.4px;line-height:1.42}
+.cx .u{color:var(--muted)}
+.cx .u::before{content:"ลูกค้า: ";font-weight:600}
+.cx .ai{background:#ECFDF5;color:#064E3B;border-radius:4px 12px 12px 12px;padding:3px 10px;align-self:flex-start}
+.cvc.nw .cx .ai{background:#E0F2FE;color:#0C4A6E}
+.cx .ai::before{content:"AI: ";font-weight:700}
+.cx .dn{color:var(--body)}
+.cx .dn::before{content:"→ ";color:var(--g);font-weight:700}
+.cvn{font-size:12.3px;color:var(--muted);margin-top:4px;line-height:1.45}
+.lgd{display:flex;justify-content:center;gap:18px;font-size:13px;color:var(--body);margin-top:8px}
+.lgd span{display:inline-flex;align-items:center;gap:6px}
+
+.cx{font-size:14.6px;line-height:1.45}.cr{padding:7px 0;grid-template-columns:78px minmax(0,1fr)}.wd{font-size:13px}.cvi{font-size:13.6px}.cvn{font-size:13px}.cvc .tb{font-size:17px}
 </style>
 </head>
 <body>
@@ -929,137 +961,70 @@ h2 em,h2 em *{text-shadow:none!important}
 <!-- P0 prompt matrix -->
 <section class="slide">
   <div class="pad" style="inset:30px 48px 50px">
-    <div class="k a" style="--d:0">คำสั่งของ AI (Prompt) · แยกลูกค้าเก่า / ใหม่ · ทุกช่องทางเดินตาม Journey วันเดียวกับหน้า 3</div>
+    <div class="k a" style="--d:0">Prompt = คำสั่งที่เราเขียนบอก AI ไว้ก่อน ว่าเจอลูกค้าแบบไหน ต้องพูดอะไร</div>
     <h2 class="a" style="--d:1;font-size:32px">AI 3 ช่องทาง × ลูกค้า 2 กลุ่ม = <em>6 ชุดคำสั่ง</em></h2>
     <div class="pm">
       <div></div>
-      <div class="phd ex a" style="--d:2"><span class="ic"><span data-i="user"></span></span><span>Existing · ลูกค้าเก่า<small>ซื้อแล้ว · ระบบรู้ว่าอยู่วันที่เท่าไรของการทาน</small></span></div>
-      <div class="phd nw a" style="--d:2"><span class="ic"><span data-i="userplus"></span></span><span>New · ลูกค้าใหม่<small>ยังไม่เคยซื้อ · ทักมา / โทรมาถาม</small></span></div>
+      <div class="phd ex a" style="--d:2"><span class="ic"><span data-i="user"></span></span><span>ลูกค้าเก่า <small style="display:inline">(Existing)</small><small>ซื้อไปแล้ว · AI รู้ว่าทานมาถึงวันที่เท่าไร</small></span></div>
+      <div class="phd nw a" style="--d:2"><span class="ic"><span data-i="userplus"></span></span><span>ลูกค้าใหม่ <small style="display:inline">(New)</small><small>ยังไม่เคยซื้อ · ทักมาหรือโทรมาถาม</small></span></div>
 
-      <div class="rw a" style="--d:3"><span class="ic l"><span data-i="bot"></span></span><span>AI Chatbot<small>LINE · FB · IG · TikTok</small></span></div>
-      <div class="pmc a" style="--d:3">ลูกค้าทักมา → <b>ตอบตามวันที่ทานอยู่</b> แล้ว tag ตามแชต
-        <div class="ds"><span class="dy z"><i>0</i>"กินแล้ว" → Day 1</span><span class="dy"><i>1</i>วิธีทาน</span><span class="dy"><i>3</i>สงสัย → ตอบ·ส่งทีม</span><span class="dy"><i>7</i>สินค้าอื่น</span><span class="dy rd"><i>12</i>ชุดคู่</span><span class="dy e"><i>15</i>ลิงก์สั่งต่อ</span></div></div>
-      <div class="pmc a" style="--d:3">ตอบราคา/วิธีทานทันที 24 ชม. → <b>ขอเบอร์</b> → ส่งต่อให้ AI โทร
+      <div class="rw a" style="--d:3"><span class="ic l"><span data-i="bot"></span></span><span>AI ตอบแชต<small>Chatbot · LINE · FB · IG · TikTok</small></span></div>
+      <div class="pmc a" style="--d:3">ลูกค้าทักมา → <b>AI ตอบตามวันที่ทานอยู่</b> แล้วจดผลให้ทีม
+        <div class="ds"><span class="dy z"><i>0</i>"กินแล้ว" → เริ่มนับวัน</span><span class="dy"><i>1</i>วิธีทาน</span><span class="dy"><i>3</i>สงสัย → ตอบ·ส่งทีม</span><span class="dy"><i>7</i>สินค้าอื่น</span><span class="dy rd"><i>12</i>ชุดคู่</span><span class="dy e"><i>15</i>ลิงก์สั่งต่อ</span></div></div>
+      <div class="pmc a" style="--d:3">ตอบราคาทันที 24 ชม. → <b>ขอเบอร์</b> → ให้ AI โทรไปอธิบาย
         <div class="ds"><span class="dy n"><i>1</i>ถามปัญหา</span><span class="dy n"><i>2</i>เสนอตัวลอง ฿530 / ฿830</span><span class="dy n"><i>3</i>ขอเบอร์ → โทรใน 5 นาที</span></div></div>
 
-      <div class="rw a" style="--d:4"><span class="ic s"><span data-i="phin"></span></span><span>Inbound<small>ลูกค้าโทรเข้าเบอร์ร้าน</small></span></div>
+      <div class="rw a" style="--d:4"><span class="ic s"><span data-i="phin"></span></span><span>ลูกค้าโทรเข้า<small>Inbound · AI รับสายแทนทีม</small></span></div>
       <div class="pmc a" style="--d:4">รู้จากเบอร์ว่าเป็นใคร ซื้ออะไร → <b>คุยตามวันที่ทานอยู่</b>
         <div class="ds"><span class="dy z"><i>0</i>เริ่มทานหรือยัง</span><span class="dy"><i>1</i>–<i>7</i>วิธีทาน · อาการ</span><span class="dy rd"><i>12</i>รับต่อ + ชุดคู่</span><span class="dy e"><i>15</i>สั่งต่อ</span></div></div>
       <div class="pmc a" style="--d:4">เบอร์ใหม่ → <b>ถามว่าสนใจตัวไหน</b> แนะนำ แล้วรับออเดอร์
         <div class="ds"><span class="dy n"><i>1</i>ถามปัญหา</span><span class="dy n"><i>2</i>แนะนำ 1 ตัว</span><span class="dy n"><i>3</i>รับออเดอร์ / ส่งลิงก์ LINE</span></div></div>
 
-      <div class="rw a" style="--d:5"><span class="ic c"><span data-i="phout"></span></span><span>Outbound<small>AI โทรออกหาลูกค้า</small></span></div>
-      <div class="pmc a" style="--d:5"><b>โทรตั้งแต่ Day 0</b> ถามว่าเริ่มทานหรือยัง แล้วโทรตามวัน
+      <div class="rw a" style="--d:5"><span class="ic c"><span data-i="phout"></span></span><span>AI โทรออก<small>Outbound · AI โทรหาลูกค้า</small></span></div>
+      <div class="pmc a" style="--d:5"><b>โทรตั้งแต่วันที่ได้ของ</b> ถามว่าเริ่มทานหรือยัง แล้วโทรตามวัน
         <div class="ds"><span class="dy z"><i>0</i>กินหรือยัง</span><span class="dy"><i>2</i>สะดวกไหม</span><span class="dy"><i>3</i>สงสัยไหม</span><span class="dy"><i>7</i>ครบสัปดาห์</span><span class="dy rd"><i>12</i>รับต่อ + ชุดคู่</span><span class="dy e"><i>15</i>สั่งต่อ</span></div></div>
       <div class="pmc a" style="--d:5">ทักแล้วเงียบ / ให้เบอร์ → <b>โทรใน 5 นาที</b> ต่อจากที่ถามในแชต
-        <div class="ds"><span class="dy n"><i>1</i>ต่อเรื่องเดิม</span><span class="dy n"><i>2</i>เสนอตัวลอง</span><span class="dy n"><i>3</i>ส่งลิงก์ LINE</span><span class="dy o"><i>0</i>ซื้อแล้ว → รอบลูกค้าเก่า</span></div></div>
+        <div class="ds"><span class="dy n"><i>1</i>ต่อเรื่องเดิม</span><span class="dy n"><i>2</i>เสนอตัวลอง</span><span class="dy n"><i>3</i>ส่งลิงก์ LINE</span><span class="dy o"><i>0</i>ซื้อแล้ว → ดูแลแบบลูกค้าเก่า</span></div></div>
     </div>
+    <div class="lgd a" style="--d:6"><span><span class="dy"><i>7</i></span>เลขวงเขียว = วันที่ลูกค้าทาน (0 = ได้ของ ยังไม่เริ่มทาน)</span><span><span class="dy n"><i>2</i></span>เลขวงฟ้า = ลำดับขั้นการคุย</span><span><span class="dy rd"><i>12</i></span>วันที่ 12 = ใกล้หมด ชวนซื้อต่อ</span></div>
   </div>
-  <div class="foot"><b>Skysealabs</b><span>ซื้อแล้ว = ย้ายจากชุด New ไปชุด Existing เริ่ม Day 0 · ทุกช่องทางเห็นวันเดียวกัน วันละ 1 เรื่องต่อคน</span><span class="pg"></span></div>
+  <div class="foot"><b>Skysealabs</b><span>ลูกค้าใหม่ซื้อแล้ว → ดูแลแบบลูกค้าเก่า · ทุกช่องทางเห็นวันเดียวกัน · วันละ 1 เรื่องต่อคน</span><span class="pg"></span></div>
 </section>
 
-<!-- P3 chatbot -->
+<!-- P1 chatbot -->
 <section class="slide">
-  <div class="pad" style="inset:28px 46px 50px">
-    <div class="k a" style="--d:0">Prompt ① · AI Chatbot · LINE · FB · IG · TikTok</div>
-    <h2 class="a" style="--d:1;font-size:30px">ทักมาวันไหน <em>AI ตอบตามวันที่ทาน</em> แล้ว tag ตามแชต</h2>
-    <div class="pgrid">
-      <div class="pc a" style="--d:2"><div class="tab ex">Existing<small>ลูกค้าเก่า · ผูกด้วยเบอร์</small></div><div class="ped">
-        <h4># ระบบบอก AI</h4><p>ชื่อ <b>{ชื่อ}</b> · สินค้า <b>{สินค้า}</b> · ตอนนี้ <b>Day {n}</b> · โทรล่าสุดคุยอะไร (ไม่ถามซ้ำ)</p>
-        <h4># ตอบตามวัน</h4>
-        <div class="l"><span class="dy z"><i>0</i></span><span>ทัก <q>"กินแล้ว"</q> → บันทึกวันเริ่ม = <b>Day 1</b> · <q>"ขอบคุณค่ะ เดี๋ยวส่งวิธีทานให้นะคะ"</q></span></div>
-        <div class="l"><span class="dy"><i>1</i></span><span>ถามวิธีทาน → ตอบตามฉลาก + เตือนเวลาทาน</span></div>
-        <div class="l"><span class="dy"><i>3</i></span><span>ถามอาการ / สงสัย → ตอบเรื่องการทาน · เกินนั้นส่งทีม</span></div>
-        <div class="l"><span class="dy"><i>7</i></span><span>ทักมา → แนะนำสินค้าอื่นที่เข้ากัน</span></div>
-        <div class="l"><span class="dy rd"><i>12</i></span><span>ทักมาใน 24 ชม. → เสนอชุดคู่ ฿2,450 + ลิงก์</span></div>
-        <div class="l"><span class="dy e"><i>15</i></span><span>ทักมาใน 24 ชม. → ลิงก์สั่งต่อ</span></div>
-        <h4># tag จากแชต</h4><p>"ส่งข้อมูลมา" = ต้องการข้อมูล · "เอาต่อ" = สนใจ → เปิดออเดอร์ เริ่มรอบใหม่ Day 0 · "ไม่เอา" = ไม่สนใจ หยุดทุกช่องทาง<span class="cur"></span></p>
-      </div></div>
-      <div class="pc nw a" style="--d:3"><div class="tab nw">New<small>ทักมาครั้งแรก · ยังไม่เคยซื้อ</small></div><div class="ped">
-        <h4># ตอบทันที 24 ชม.</h4>
-        <div class="l"><span class="nn">1</span><span>ถามราคา → ตอบราคาจริงจากรายการสินค้าของร้าน</span></div>
-        <div class="l"><span class="nn">2</span><span>ถามว่าตัวไหนดี → ถามก่อนว่าอยากดูแลเรื่องอะไร แล้วแนะนำ 1 ตัว</span></div>
-        <div class="l"><span class="nn">3</span><span>เสนอตัวลองง่าย NKC-Oils ฿530 · U-QMAC ฿830</span></div>
-        <div class="l"><span class="nn">4</span><span>สนใจ → ส่งลิงก์สั่ง TikTok Shop / รับออเดอร์ในแชต</span></div>
-        <h4># ขอเบอร์</h4><p><q>"ขอเบอร์ไว้ ให้ผู้ช่วยโทรอธิบายสั้น ๆ ได้ไหมคะ"</q> → ได้เบอร์ = ส่งต่อให้ <b>Outbound New</b> โทรใน 5 นาที</p>
-        <h4># หลังซื้อ</h4><div class="l"><span class="dy o"><i>0</i></span><span>ได้ของ → ย้ายไปชุด <b>Existing</b> เริ่ม Day 0</span></div>
-        <h4># ข้อจำกัด</h4><p>FB · IG เกิน 24 ชม. ส่งโปรไม่ได้ → รอลูกค้าทักก่อน<span class="cur"></span></p>
-      </div></div>
-    </div>
-    <div class="prl a" style="--d:4"><span class="x">ห้ามพูดว่ารักษาโรค / หายขาด</span><span>ใช้ข้อความที่แบรนด์อนุมัติ</span><span>ไม่ลดราคาเอง</span><span class="x">ท้อง · ทานยาอยู่ · มีโรคประจำตัว → ส่งทีม</span><span>ลูกค้าขอคุยกับคน → ส่งทีม</span></div>
+  <div class="pad" style="inset:26px 44px 50px">
+    <div class="k a" style="--d:0">Prompt ① · AI ตอบแชต · LINE · FB · IG · TikTok</div>
+    <h2 class="a" style="--d:1;font-size:29px">ลูกค้าทักมา <em>AI ตอบทันที</em> ตามวันที่ลูกค้าทานอยู่</h2>
+    <div class="pexp a" style="--d:1">💬 ตัวอย่าง: <b>คุณสมศรี</b> ซื้อ <b>NKC-Oils</b> · ช่องสีเขียว/ฟ้า = สิ่งที่เราสั่งให้ AI พูด</div>
+    <div class="cvg"><div class="cvc  a" style="--d:2"><div class="tb">ลูกค้าเก่า<small>ซื้อไปแล้ว</small></div><div class="cvb"><div class="cvi">AI รู้อยู่แล้วว่าคุณสมศรีซื้ออะไร ทานมากี่วัน · คุยทางโทรไปแล้วไม่ถามซ้ำ</div><div class="cr"><span class="wd z">ได้ของ<br>ยังไม่ทาน</span><div class="cx"><span class="u">"กินแล้วค่ะ"</span><span class="ai">"ขอบคุณค่ะ เริ่มนับวันทานให้แล้วนะคะ เดี๋ยวส่งวิธีทานให้ค่ะ"</span></div></div><div class="cr"><span class="wd ">วันที่ 1</span><div class="cx"><span class="u">"ทานยังไงคะ"</span><span class="ai">"วันละ 2 เม็ดตามฉลากค่ะ ตั้งเตือนเวลาทานให้ไหมคะ"</span></div></div><div class="cr"><span class="wd ">วันที่ 3</span><div class="cx"><span class="u">ถามเรื่องอาการ</span><span class="ai">"ขอให้ทีมงานโทรกลับไปคุยรายละเอียดนะคะ"</span></div></div><div class="cr"><span class="wd ">วันที่ 7</span><div class="cx"><span class="u">ทักมาคุย</span><span class="ai">แนะนำสินค้าอื่นของร้านที่เข้ากัน</span></div></div><div class="cr"><span class="wd rd">วันที่ 12<br>ใกล้หมด</span><div class="cx"><span class="ai">"ใกล้หมดแล้วนะคะ มีชุดคู่ PHYTO5 + MuniPlus ฿2,450 คุ้มกว่าค่ะ"</span></div></div><div class="cr"><span class="wd e">วันที่ 15<br>หมด</span><div class="cx"><span class="ai">"ส่งลิงก์สั่งต่อให้นะคะ กดสั่งได้เลยค่ะ"</span></div></div><div class="cvn">AI จดผลให้ทีมเอง: สนใจ / ขอข้อมูล / ไม่สนใจ · สั่งต่อแล้ว = เริ่มนับรอบใหม่</div></div></div><div class="cvc nw a" style="--d:3"><div class="tb">ลูกค้าใหม่<small>ทักมาครั้งแรก</small></div><div class="cvb"><div class="cvi">ตอบได้ทั้งกลางคืนและวันหยุด ไม่ต้องรอแอดมิน</div><div class="cr"><span class="wd n">ขั้น 1</span><div class="cx"><span class="u">"ราคาเท่าไหร่คะ"</span><span class="ai">"NKC-Oils ฿530 ค่ะ อยากดูแลเรื่องไหนเป็นพิเศษคะ"</span></div></div><div class="cr"><span class="wd n">ขั้น 2</span><div class="cx"><span class="u">เล่าว่าอยากดูแลเรื่องอะไร</span><span class="ai">แนะนำ 1 ตัวที่ตรง + "ลองตัวนี้ก่อนได้ค่ะ"</span></div></div><div class="cr"><span class="wd n">ขั้น 3</span><div class="cx"><span class="u">เงียบไป</span><span class="ai">"ขอเบอร์ไว้ ให้ผู้ช่วยโทรอธิบายสั้น ๆ ได้ไหมคะ"</span><span class="dn">ได้เบอร์ → AI โทรหาภายใน 5 นาที</span></div></div><div class="cr"><span class="wd n">ขั้น 4</span><div class="cx"><span class="u">"เอาค่ะ"</span><span class="ai">"ส่งลิงก์สั่งซื้อให้นะคะ"</span></div></div><div class="cvn">ซื้อแล้ว → ดูแลแบบลูกค้าเก่าทางซ้าย · FB / IG ส่งโปรได้เฉพาะ 24 ชม. หลังลูกค้าทักมา</div></div></div></div>
+    <div class="prl a" style="--d:4"><span class="x">ห้ามพูดว่ารักษาโรค / หายขาด</span><span>พูดตามข้อความที่แบรนด์อนุมัติ</span><span>ไม่ลดราคาเอง</span><span class="x">ท้อง · ทานยาอยู่ · มีโรคประจำตัว → ส่งให้ทีมคุย</span><span>ลูกค้าบอกไม่เอา → หยุดติดต่อทุกช่องทาง</span></div>
   </div>
-  <div class="foot"><b>Skysealabs</b><span>แชต · โทรเข้า · โทรออก ใช้ข้อมูลสินค้าและวันทานชุดเดียวกัน · คุยช่องทางไหนแล้ว อีกช่องทางรู้ต่อ</span><span class="pg"></span></div>
+  <div class="foot"><b>Skysealabs</b><span>ราคาและวิธีทาน AI ตอบจากรายการสินค้าของร้านเท่านั้น</span><span class="pg"></span></div>
 </section>
 
 <!-- P2 inbound -->
 <section class="slide">
-  <div class="pad" style="inset:28px 46px 50px">
-    <div class="k a" style="--d:0">Prompt ② · Inbound · ลูกค้าโทรเข้าเบอร์ร้าน</div>
-    <h2 class="a" style="--d:1;font-size:30px">AI รับสาย <em>รู้จากเบอร์</em> ว่าเป็นลูกค้าเก่าหรือใหม่</h2>
-    <div class="pgrid">
-      <div class="pc a" style="--d:2"><div class="tab ex">Existing<small>เบอร์มีในระบบ · ซื้อแล้ว</small></div><div class="ped">
-        <h4># ระบบบอก AI ก่อนรับสาย</h4><p>ชื่อ <b>{ชื่อ}</b> · สินค้า <b>{สินค้า}</b> · ตอนนี้ <b>Day {n}</b> · สายล่าสุดคุยเรื่องอะไร</p>
-        <h4># รับสาย</h4><p><q>"ULTIMATE INNOTECH สวัสดีค่ะ คุณ{ชื่อ}ใช่ไหมคะ วันนี้ให้ช่วยเรื่องอะไรดีคะ"</q></p>
-        <h4># ตอบเรื่องที่ลูกค้าถามก่อน แล้วต่อเรื่องของวันนั้น</h4>
-        <div class="l"><span class="dy z"><i>0</i></span><span>ยังไม่มีวันเริ่มทาน → ถาม <b>เริ่มทานหรือยังคะ</b> · กินแล้ว = Day 1</span></div>
-        <div class="l"><span class="dy"><i>1</i></span><span>ถามวิธีทาน → ตอบตามฉลาก + แนะนำเวลาทาน</span></div>
-        <div class="l"><span class="dy"><i>3</i></span><span>ถามอาการ / สงสัย → ตอบเรื่องการทาน · อาการผิดปกติ → ส่งทีมโทรกลับ</span></div>
-        <div class="l"><span class="dy"><i>7</i></span><span>ครบสัปดาห์ → ถามผล + แนะนำสินค้าอื่นที่เข้ากัน</span></div>
-        <div class="l"><span class="dy rd"><i>12</i></span><span>ใกล้หมด → <b>รับต่อไหมคะ</b> + ชุดคู่ ฿2,450</span></div>
-        <div class="l"><span class="dy e"><i>15</i></span><span>หมดแล้ว → รับออเดอร์ / ส่งลิงก์สั่งต่อทาง LINE</span></div>
-        <h4># อื่น ๆ</h4><p>ติดตามพัสดุ · เปลี่ยนที่อยู่ · คืนสินค้า → รับเรื่อง ส่งทีม · คุยแล้ว = วันนั้น AI ไม่โทรออกซ้ำ<span class="cur"></span></p>
-      </div></div>
-      <div class="pc nw a" style="--d:3"><div class="tab nw">New<small>เบอร์ไม่มีในระบบ</small></div><div class="ped">
-        <h4># รับสาย</h4><p><q>"ULTIMATE INNOTECH สวัสดีค่ะ สนใจสินค้าตัวไหนอยู่คะ หรือให้ช่วยแนะนำได้นะคะ"</q></p>
-        <h4># ลำดับคุย</h4>
-        <div class="l"><span class="nn">1</span><span>ถามชื่อ + ว่าอยากดูแลเรื่องอะไร</span></div>
-        <div class="l"><span class="nn">2</span><span>แนะนำ 1 ตัวที่ตรง บอกราคาจริงจากรายการสินค้า</span></div>
-        <div class="l"><span class="nn">3</span><span>เสนอตัวลองง่าย NKC-Oils ฿530 · U-QMAC ฿830</span></div>
-        <div class="l"><span class="nn">4</span><span>สนใจ → รับชื่อ ที่อยู่ หรือส่งลิงก์สั่งทาง LINE / SMS</span></div>
-        <div class="l"><span class="nn">5</span><span>ขอคิดก่อน → ส่งข้อมูลทาง LINE แล้วเข้าชุด <b>New ของ Outbound</b> (โทรตาม)</span></div>
-        <h4># หลังซื้อ</h4><div class="l"><span class="dy o"><i>0</i></span><span>ได้ของ → ย้ายไปชุด <b>Existing</b> เริ่ม Day 0</span></div>
-        <h4># tag หลังวางสาย</h4><p>AI ฟังทั้งสายแล้วให้สถานะเอง: สนใจ · ต้องการข้อมูล · ไม่สะดวกคุย · ไม่สนใจ<span class="cur"></span></p>
-      </div></div>
-    </div>
-    <div class="prl a" style="--d:4"><span class="x">ห้ามพูดว่ารักษาโรค / หายขาด</span><span>ใช้ข้อความที่แบรนด์อนุมัติ</span><span>ไม่ลดราคาเอง</span><span class="x">ท้อง · ทานยาอยู่ · มีโรคประจำตัว → ส่งทีม</span><span>ลูกค้าขอคุยกับคน → ส่งทีม</span></div>
+  <div class="pad" style="inset:26px 44px 50px">
+    <div class="k a" style="--d:0">Prompt ② · ลูกค้าโทรเข้าเบอร์ร้าน · AI รับสาย</div>
+    <h2 class="a" style="--d:1;font-size:29px">AI รับสาย <em>รู้จากเบอร์</em> ว่าเป็นลูกค้าเก่าหรือใหม่</h2>
+    <div class="pexp a" style="--d:1">💬 ตัวอย่าง: <b>คุณสมศรี</b> ซื้อ <b>NKC-Oils</b> · ช่องสีเขียว/ฟ้า = สิ่งที่เราสั่งให้ AI พูด</div>
+    <div class="cvg"><div class="cvc  a" style="--d:2"><div class="tb">ลูกค้าเก่า<small>โทรเข้ามา</small></div><div class="cvb"><div class="cvi">ระบบเห็นเบอร์ → รู้ทันทีว่าเป็น <b>คุณสมศรี</b> ซื้อ NKC-Oils ทานมาถึงวันที่เท่าไร</div><div class="cr"><span class="wd z">รับสาย</span><div class="cx"><span class="ai">"ULTIMATE INNOTECH สวัสดีค่ะ คุณสมศรีใช่ไหมคะ มีอะไรให้ช่วยคะ"</span></div></div><div class="cr"><span class="wd z">ยังไม่ทาน</span><div class="cx"><span class="ai">"ได้ของแล้ว เริ่มทานหรือยังคะ"</span></div></div><div class="cr"><span class="wd ">วันที่ 1–7</span><div class="cx"><span class="u">ถามวิธีทาน / อาการ</span><span class="ai">ตอบเรื่องการทาน · อาการผิดปกติ → "ขอให้ทีมงานโทรกลับนะคะ"</span></div></div><div class="cr"><span class="wd rd">วันที่ 12<br>ใกล้หมด</span><div class="cx"><span class="ai">"ใกล้หมดแล้ว รับต่อเลยไหมคะ มีชุดคู่ ฿2,450 ค่ะ"</span></div></div><div class="cr"><span class="wd e">วันที่ 15<br>หมด</span><div class="cx"><span class="ai">รับออเดอร์ หรือส่งลิงก์สั่งต่อทาง LINE</span></div></div><div class="cr"><span class="wd z">เรื่องอื่น</span><div class="cx"><span class="u">ถามพัสดุ / เปลี่ยนที่อยู่</span><span class="ai">รับเรื่อง แล้วส่งให้ทีม</span></div></div><div class="cvn">คุยกันแล้ววันนั้น AI จะไม่โทรออกไปซ้ำ</div></div></div><div class="cvc nw a" style="--d:3"><div class="tb">ลูกค้าใหม่<small>เบอร์ที่ไม่เคยซื้อ</small></div><div class="cvb"><div class="cr"><span class="wd n">รับสาย</span><div class="cx"><span class="ai">"ULTIMATE INNOTECH สวัสดีค่ะ สนใจตัวไหนอยู่คะ หรือให้ช่วยแนะนำก็ได้ค่ะ"</span></div></div><div class="cr"><span class="wd n">ขั้น 1</span><div class="cx"><span class="ai">ถามชื่อ + ถามว่าอยากดูแลเรื่องอะไร</span></div></div><div class="cr"><span class="wd n">ขั้น 2</span><div class="cx"><span class="ai">แนะนำ 1 ตัวที่ตรง บอกราคาจริง · ตัวลองง่าย ฿530 / ฿830</span></div></div><div class="cr"><span class="wd n">ขั้น 3</span><div class="cx"><span class="u">"เอาค่ะ"</span><span class="ai">จดชื่อ ที่อยู่ หรือส่งลิงก์สั่งทาง LINE / SMS</span></div></div><div class="cr"><span class="wd n">ขั้น 4</span><div class="cx"><span class="u">"ขอคิดดูก่อน"</span><span class="ai">"เดี๋ยวส่งข้อมูลทาง LINE ให้นะคะ"</span><span class="dn">แล้ว AI โทรตามให้ทีหลัง</span></div></div><div class="cvn">ซื้อแล้ว → ดูแลแบบลูกค้าเก่าทางซ้าย · ลูกค้าขอคุยกับคน → ส่งให้ทีม</div></div></div></div>
+    <div class="prl a" style="--d:4"><span class="x">ห้ามพูดว่ารักษาโรค / หายขาด</span><span>พูดตามข้อความที่แบรนด์อนุมัติ</span><span>ไม่ลดราคาเอง</span><span class="x">ท้อง · ทานยาอยู่ · มีโรคประจำตัว → ส่งให้ทีมคุย</span><span>ลูกค้าบอกไม่เอา → หยุดติดต่อทุกช่องทาง</span></div>
   </div>
-  <div class="foot"><b>Skysealabs</b><span>ระบบหาลูกค้าจากเบอร์ที่โทรเข้า แล้วส่งชื่อ + ประวัติให้ AI ก่อนเริ่มคุย</span><span class="pg"></span></div>
+  <div class="foot"><b>Skysealabs</b><span>ระบบหาชื่อและประวัติลูกค้าจากเบอร์ที่โทรเข้า ก่อน AI เริ่มพูด</span><span class="pg"></span></div>
 </section>
 
-<!-- P1 outbound -->
+<!-- P3 outbound -->
 <section class="slide">
-  <div class="pad" style="inset:28px 46px 50px">
-    <div class="k a" style="--d:0">Prompt ③ · Outbound · AI โทรออก</div>
-    <h2 class="a" style="--d:1;font-size:30px">ลูกค้าเก่า <em>โทรตามวันที่ทาน</em> · ลูกค้าใหม่ <em>โทรใน 5 นาที</em></h2>
-    <div class="pgrid">
-      <div class="pc a" style="--d:2"><div class="tab ex">Existing<small>ลูกค้าเก่า · โทรตาม Journey</small></div><div class="ped">
-        <h4># บทบาท</h4><p>คุณคือผู้ช่วยดูแลลูกค้าของ ULTIMATE INNOTECH โทรถามการทาน <b>{สินค้า}</b> พูดสั้น สุภาพ เหมือนพนักงานจริง</p>
-        <h4># เปิดสาย</h4><p><q>"สวัสดีค่ะ คุณ{ชื่อ} โทรจาก ULTIMATE INNOTECH นะคะ เรื่อง{สินค้า}ที่สั่งไปค่ะ"</q></p>
-        <h4># วันนี้ = Day {n} · คุยแค่เรื่องของวันนี้</h4>
-        <div class="l"><span class="dy z"><i>0</i></span><span>ได้ของแล้ว <b>เริ่มทานหรือยังคะ</b> · กินแล้ว = บันทึกวันเริ่ม (Day 1) · ยัง = พรุ่งนี้โทรถามใหม่</span></div>
-        <div class="l"><span class="dy"><i>2</i></span><span>ทานสะดวกไหมคะ ลืมทานบ้างไหม</span></div>
-        <div class="l"><span class="dy"><i>3</i></span><span>มีอะไรสงสัยไหมคะ · ถามอาการ → ตอบเรื่องการทาน เกินนั้นส่งทีม</span></div>
-        <div class="l"><span class="dy"><i>7</i></span><span>ครบสัปดาห์แล้ว รู้สึกยังไงบ้างคะ</span></div>
-        <div class="l"><span class="dy rd"><i>12</i></span><span>ใกล้หมดแล้ว <b>รับต่อไหมคะ</b> + เสนอชุดคู่ PHYTO5 + MuniPlus ฿2,450</span></div>
-        <div class="l"><span class="dy e"><i>15</i></span><span>ของหมดแล้ว สั่งต่อไหมคะ → <q>"เดี๋ยวส่งลิงก์ทาง LINE ให้นะคะ"</q></span></div>
-        <p style="margin-top:4px;color:#94A3B8">รอบ 30 วัน (PHYTO5 · MuniPlus): เพิ่ม D17 · D18 · D22 · D27 รับต่อ + ชุดคู่</p>
-        <h4># จบสาย</h4><p>สรุปสิ่งที่ตกลง แล้วพูดประโยคปิด · ไม่รับสาย = โทรซ้ำ 2 ครั้ง ห่าง 1 ชม.<span class="cur"></span></p>
-      </div></div>
-      <div class="pc nw a" style="--d:3"><div class="tab nw">New<small>ลูกค้าใหม่ · ทักแล้วเงียบ / ให้เบอร์</small></div><div class="ped">
-        <h4># เมื่อไรโทร</h4><p>ลูกค้าใหม่ทักแชตแล้วเงียบ หรือให้เบอร์ไว้ → <b>โทรภายใน 5 นาที</b></p>
-        <h4># เปิดสาย</h4><p><q>"สวัสดีค่ะ คุณ{ชื่อ} โทรจาก ULTIMATE INNOTECH นะคะ เห็นทักมาสอบถามเรื่อง{สิ่งที่ถามในแชต}ค่ะ"</q></p>
-        <h4># ลำดับคุย</h4>
-        <div class="l"><span class="nn">1</span><span>คุยต่อจากที่ถามในแชต <b>ไม่ถามซ้ำ</b></span></div>
-        <div class="l"><span class="nn">2</span><span>ถามว่าอยากดูแลเรื่องอะไร แล้วแนะนำ 1 ตัวที่ตรง</span></div>
-        <div class="l"><span class="nn">3</span><span>เสนอตัวลองง่ายก่อน NKC-Oils ฿530 · U-QMAC ฿830</span></div>
-        <div class="l"><span class="nn">4</span><span>สนใจ → ส่งลิงก์สั่งทาง LINE · ขอคิดก่อน → ส่งข้อมูลทาง LINE (ไม่มี LINE = SMS)</span></div>
-        <h4># หลังซื้อ</h4><div class="l"><span class="dy o"><i>0</i></span><span>ได้ของ → ย้ายไปชุด <b>Existing</b> เริ่มโทร Day 0</span></div>
-        <h4># จบสาย</h4><p>สรุปสิ่งที่ตกลง แล้วพูดประโยคปิด · ไม่ว่าง = ถามเวลาที่สะดวกแล้วโทรตามนั้น<span class="cur"></span></p>
-      </div></div>
-    </div>
-    <div class="prl a" style="--d:4"><span class="x">ห้ามพูดว่ารักษาโรค / หายขาด</span><span>ใช้ข้อความที่แบรนด์อนุมัติ</span><span>ไม่ลดราคาเอง</span><span class="x">ท้อง · ทานยาอยู่ · มีโรคประจำตัว → ส่งทีม</span><span>ไม่สนใจ → หยุดทุกช่องทาง</span><span>โทร 9:00–19:00</span></div>
+  <div class="pad" style="inset:26px 44px 50px">
+    <div class="k a" style="--d:0">Prompt ③ · AI โทรออกหาลูกค้า</div>
+    <h2 class="a" style="--d:1;font-size:29px">ลูกค้าเก่า <em>โทรตามวันที่ทาน</em> · ลูกค้าใหม่ <em>โทรใน 5 นาที</em></h2>
+    <div class="pexp a" style="--d:1">💬 ตัวอย่าง: <b>คุณสมศรี</b> ซื้อ <b>NKC-Oils</b> · ช่องสีเขียว/ฟ้า = สิ่งที่เราสั่งให้ AI พูด</div>
+    <div class="cvg"><div class="cvc  a" style="--d:2"><div class="tb">ลูกค้าเก่า<small>โทรตามวันในหน้า 3</small></div><div class="cvb"><div class="cvi">AI เปิดสาย: <b>"สวัสดีค่ะคุณสมศรี โทรจาก ULTIMATE INNOTECH เรื่อง NKC-Oils ที่สั่งไปค่ะ"</b></div><div class="cr"><span class="wd z">ได้ของ</span><div class="cx"><span class="ai">"เริ่มทานหรือยังคะ"</span><span class="dn">กินแล้ว = เริ่มนับวัน · ยัง = พรุ่งนี้โทรถามใหม่</span></div></div><div class="cr"><span class="wd ">วันที่ 2</span><div class="cx"><span class="ai">"ทานสะดวกไหมคะ ลืมทานบ้างไหม"</span></div></div><div class="cr"><span class="wd ">วันที่ 3</span><div class="cx"><span class="ai">"มีอะไรสงสัยไหมคะ"</span></div></div><div class="cr"><span class="wd ">วันที่ 7</span><div class="cx"><span class="ai">"ครบสัปดาห์แล้ว รู้สึกยังไงบ้างคะ"</span></div></div><div class="cr"><span class="wd rd">วันที่ 12<br>ใกล้หมด</span><div class="cx"><span class="ai">"ใกล้หมดแล้ว รับต่อไหมคะ มีชุดคู่ ฿2,450 ค่ะ"</span></div></div><div class="cr"><span class="wd e">วันที่ 15<br>หมด</span><div class="cx"><span class="ai">"ของหมดแล้ว สั่งต่อไหมคะ เดี๋ยวส่งลิงก์ทาง LINE ให้นะคะ"</span></div></div><div class="cvn">ไม่รับสาย → โทรซ้ำ 2 ครั้ง ห่าง 1 ชม. · PHYTO5 / MuniPlus (30 วัน) โทรเพิ่มวันที่ 17 · 18 · 22 · 27</div></div></div><div class="cvc nw a" style="--d:3"><div class="tb">ลูกค้าใหม่<small>ทักแล้วเงียบ / ให้เบอร์ไว้</small></div><div class="cvb"><div class="cvi">AI โทรหา <b>ภายใน 5 นาที</b> หลังลูกค้าทักแล้วเงียบ หรือให้เบอร์</div><div class="cr"><span class="wd n">เปิดสาย</span><div class="cx"><span class="ai">"สวัสดีค่ะ โทรจาก ULTIMATE INNOTECH เห็นทักมาถามราคา NKC-Oils ค่ะ"</span></div></div><div class="cr"><span class="wd n">ขั้น 1</span><div class="cx"><span class="ai">คุยต่อจากที่ถามในแชต ไม่ถามซ้ำ</span></div></div><div class="cr"><span class="wd n">ขั้น 2</span><div class="cx"><span class="ai">ถามว่าอยากดูแลเรื่องอะไร แล้วแนะนำ 1 ตัว</span></div></div><div class="cr"><span class="wd n">ขั้น 3</span><div class="cx"><span class="ai">"ลองตัวเล็กก่อนก็ได้ค่ะ ฿530"</span></div></div><div class="cr"><span class="wd n">ขั้น 4</span><div class="cx"><span class="u">"เอาค่ะ"</span><span class="ai">"ส่งลิงก์สั่งทาง LINE ให้นะคะ"</span><span class="dn">ขอคิดก่อน = ส่งข้อมูลทาง LINE</span></div></div><div class="cvn">ซื้อแล้ว → ดูแลแบบลูกค้าเก่าทางซ้าย · ไม่ว่าง = ถามเวลาที่สะดวกแล้วโทรตามนั้น</div></div></div></div>
+    <div class="prl a" style="--d:4"><span class="x">ห้ามพูดว่ารักษาโรค / หายขาด</span><span>พูดตามข้อความที่แบรนด์อนุมัติ</span><span>ไม่ลดราคาเอง</span><span class="x">ท้อง · ทานยาอยู่ · มีโรคประจำตัว → ส่งให้ทีมคุย</span><span>ลูกค้าบอกไม่เอา → หยุดติดต่อทุกช่องทาง</span></div>
   </div>
-  <div class="foot"><b>Skysealabs</b><span>{ชื่อ} {สินค้า} {n} ระบบเติมให้เองจากข้อมูลลูกค้า · ร้านตรวจบทก่อนใช้</span><span class="pg"></span></div>
+  <div class="foot"><b>Skysealabs</b><span>AI โทรเฉพาะ 9:00–19:00 ไม่โทรวันหยุด · ชื่อและสินค้าระบบเติมให้เองจากข้อมูลลูกค้า</span><span class="pg"></span></div>
 </section>
 
 <!-- 4 tag by answer -->
